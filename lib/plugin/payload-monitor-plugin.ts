@@ -46,6 +46,17 @@ export function payloadMonitorPlugin(options: PayloadMonitorPluginOptions = {}):
     ]
     config.admin ??= {}
     config.admin.components ??= {}
+    config.admin.dependencies = {
+      ...config.admin.dependencies,
+      cutticatMonitorView: {
+        path: `${rscComponent}#MonitorView`,
+        type: "component",
+      },
+      cutticatMonitorNavLink: {
+        path: `${rscComponent}#MonitorNavLink`,
+        type: "component",
+      },
+    }
     config.admin.components.views = {
       ...config.admin.components.views,
       [monitorViewKey]: {

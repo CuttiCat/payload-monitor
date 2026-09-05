@@ -32,4 +32,8 @@ test("payloadMonitorPlugin registers endpoint, view and nav link", async () => {
   const en = config.i18n?.translations?.en as { cutticatMonitor?: { navLabel?: string } }
   assert.equal(en?.cutticatMonitor?.navLabel, "Monitor")
   assert.equal(ru?.cutticatMonitor?.navLabel, "Монитор")
+  assert.equal(
+    config.admin?.dependencies?.cutticatMonitorView?.path,
+    "@cutticat/payload-monitor/rsc#MonitorView"
+  )
 })
