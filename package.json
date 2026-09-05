@@ -1,0 +1,94 @@
+{
+  "name": "@cutticat/payload-monitor",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "1.0.0",
+  "description": "Live host metrics (memory, CPU, disk, uptime) in the Payload CMS admin panel",
+  "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "https://gitflic.ru/project/cutticat-npm/payload-monitor"
+  },
+  "homepage": "https://cutticat.com",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "plugin",
+    "monitor",
+    "metrics",
+    "admin",
+    "cutticat"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "pnpm@10.17.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:fix:unsafe": "biome check --write --unsafe .",
+    "lint:md": "markdownlint-cli2 \"*.md\" \"documents/**/*.md\"",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "clean": "rimraf ./dist ./.tsbuild",
+    "build": "tsc --noEmit -p ./tsconfig.build.json && tsdown",
+    "typecheck": "tsc --noEmit -p ./tsconfig.json",
+    "test": "tsx --tsconfig tsconfig.json --test --test-concurrency=1 --test-force-exit \"./tests/**/*.test.ts\"",
+    "test:watch": "tsx --tsconfig tsconfig.json --test --test-concurrency=1 --watch \"./tests/**/*.test.ts\"",
+    "test:coverage": "tsx --tsconfig tsconfig.json --test --test-concurrency=1 --test-force-exit --experimental-test-coverage \"./tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@cutticat/types": "^1.8.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.13",
+    "@payloadcms/db-sqlite": "3.88.0",
+    "@payloadcms/next": "3.88.0",
+    "@payloadcms/ui": "3.88.0",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "graphql": "^16.14.2",
+    "markdownlint-cli2": "^0.18.1",
+    "payload": "3.88.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "rimraf": "^6.1.0",
+    "sharp": "0.34.2",
+    "tsdown": "0.19.0-beta.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@payloadcms/next": ">=3.62.0 <4.0.0",
+    "@payloadcms/ui": ">=3.62.0 <4.0.0",
+    "payload": ">=3.62.0 <4.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js",
+      "default": "./dist/client.js"
+    },
+    "./rsc": {
+      "types": "./dist/rsc.d.ts",
+      "import": "./dist/rsc.js",
+      "default": "./dist/rsc.js"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "documents/**/*.md"
+  ],
+  "license": "MIT"
+}
