@@ -2,16 +2,16 @@ import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 
-const require = createRequire(import.meta.url)
-
 /**
- * Version of the `payload` package resolved from this process.
+ * Walks up from a resolved `payload` entry until `package.json` with
+ * `name: "payload"` is found.
  *
- * `payload/package.json` is not in Payload's `exports`, so we walk up from the
- * resolved entry file.
+ * @param id - Module URL or filename for `createRequire`.
+ * @returns Version string, or `undefined` if `payload` cannot be resolved.
  */
-export function readPayloadVersion(): string {
+function versionFromRequire(id: string): string | undefined {
   try {
+    const require = createRequire(id)
     let dir = path.dirname(require.resolve("payload"))
     for (let i = 0; i < 8; i++) {
       try {
@@ -30,7 +30,22 @@ export function readPayloadVersion(): string {
       dir = parent
     }
   } catch {
-    // `payload` is not resolvable from this module.
+    // `id` cannot resolve `payload`.
   }
-  return "unknown"
+  return undefined
+}
+
+/**
+ * Version of the `payload` package resolved from this process.
+ *
+ * `payload/package.json` is not in Payload's `exports`. Next may bundle this
+ * file so `import.meta.url` no longer sees the app's `payload`; then we try
+ * `process.cwd()`.
+ */
+export function readPayloadVersion(): string {
+  return (
+    versionFromRequire(import.meta.url) ??
+    versionFromRequire(path.join(process.cwd(), "package.json")) ??
+    "unknown"
+  )
 }
