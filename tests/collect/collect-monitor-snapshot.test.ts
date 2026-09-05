@@ -44,7 +44,7 @@ test("collectMonitorSnapshot returns a well-formed host snapshot", async () => {
   assert.ok(snapshot.os.arch.length > 0)
   assert.ok(snapshot.os.hostname.length > 0)
   assert.match(snapshot.os.node, /^v\d+/)
-  assert.ok(snapshot.os.payload.length > 0)
+  assert.match(snapshot.os.payload, /^\d+\.\d+/)
 
   assertFiniteNonNegative(snapshot.eventLoop.meanMs, "eventLoop.meanMs")
   assertFiniteNonNegative(snapshot.eventLoop.maxMs, "eventLoop.maxMs")
