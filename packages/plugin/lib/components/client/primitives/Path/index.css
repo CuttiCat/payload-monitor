@@ -1,0 +1,26 @@
+@layer payload-default {
+  .cutticat-monitor-path {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.35rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cutticat-monitor-path__label {
+    direction: rtl;
+    flex: 1 1 auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cutticat-monitor-path__text {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}

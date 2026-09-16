@@ -2,7 +2,7 @@
 /old
 
 # Local documents
-/documents/local/
+**/documents/local/
 
 # Dependencies
 node_modules/
@@ -15,7 +15,9 @@ out/
 dist/
 dist-ssr/
 build/
+.tsbuild/
 *.tsbuildinfo
+.next/
 
 # Logs
 logs/
@@ -29,6 +31,7 @@ pids/
 *.pid
 *.seed
 *.pid.lock
+.data/
 
 # Coverage directory used by tools like istanbul
 coverage/
@@ -55,11 +58,6 @@ Thumbs.db
 # Temporary files
 tmp/
 *.tmp
-
-# Payload fixture runtime
-tests/fixtures/**/.data/
-tests/fixtures/payload/types.ts
-.tsbuild/
 
 # Generated docker files
 compose*.yaml

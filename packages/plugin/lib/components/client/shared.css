@@ -1,0 +1,17 @@
+@layer payload-default {
+  .cutticat-monitor-hero {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .cutticat-monitor-hint {
+    color: var(--theme-elevation-800);
+    font-size: 0.8rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

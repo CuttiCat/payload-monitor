@@ -1,99 +1,34 @@
-# Package scripts
+# Workspace scripts
 
-> Documentation for [`package.json`](../package.json) scripts
+> Scripts on the git-root [`package.json`](../package.json). Package scripts are documented next
+> to each package.
 
 ## Contents
 
 - [Overview](#overview)
 - [Requirements](#requirements)
-- [Build](#build)
-- [Testing](#testing)
 - [Linting and formatting](#linting-and-formatting)
+- [Delegated scripts](#delegated-scripts)
 
 ## Overview
 
-Scripts for developing, building, and checking code quality in a `@cutticat/*` library.
+Run these from the repository root after `pnpm install`. Lint and format cover the whole git tree.
+`build`, `clean`, `typecheck`, and `test*` run `pnpm -r --if-present` so a package without that
+script is skipped. `clean` and `typecheck` also pass `--parallel`.
+
+Package-specific commands (`dev`, `generate:importmap`, …): `cd` into the package. See
+
+- [Plugin scripts](../packages/plugin/documents/SCRIPTS.md)
+- [Playground scripts](../packages/dev/documents/SCRIPTS.md)
 
 ## Requirements
 
-- **Node.js**: >= 22.0.0
+- **Node.js**: >= 22.18.0
 - **pnpm**: >= 10.17.0
-
-## Build
-
-### `build`
-
-```bash
-pnpm run build
-```
-
-**Description**: Type-checks TypeScript and builds the library via tsdown  
-**Command**: `tsc --noEmit -p ./tsconfig.build.json && tsdown`  
-**Output**: Files in `dist/` — `index.mjs` (plugin + collector) and unbundled `client.js` / `rsc.js`
-plus `admin/` (dashboard, view, nav)
-
-### `clean`
-
-```bash
-pnpm run clean
-```
-
-**Description**: Removes build artifacts  
-**Command**: `rimraf ./dist ./.tsbuild`
-
-### `typecheck`
-
-```bash
-pnpm run typecheck
-```
-
-**Description**: Type-checks `lib/` and `tests/` without emitting files  
-**Command**: `tsc --noEmit -p ./tsconfig.json`
-
-## Testing
-
-### `test`
-
-```bash
-pnpm run test
-```
-
-**Description**: Runs tests.
-
-```bash
-tsx --tsconfig tsconfig.json --test --test-concurrency=1 --test-force-exit "./tests/**/*.test.ts"
-```
-
-`--test-force-exit` is required because the Payload fixture keeps SQLite handles open after the last
-assertion.
-
-### `test:watch`
-
-```bash
-pnpm run test:watch
-```
-
-**Description**: Runs tests in watch mode.
-
-```bash
-tsx --tsconfig tsconfig.json --test --test-concurrency=1 --watch "./tests/**/*.test.ts"
-```
-
-### `test:coverage`
-
-```bash
-pnpm run test:coverage
-```
-
-**Description**: Runs tests with coverage report.
-
-```bash
-tsx --tsconfig tsconfig.json --test --test-concurrency=1 --test-force-exit --experimental-test-coverage "./tests/**/*.test.ts"
-```
 
 ## Linting and formatting
 
-Uses [Biome](https://biomejs.dev/) for style checks and formatting.
+Uses [Biome](https://biomejs.dev/) at the git root.
 
 ### `lint`
 
@@ -110,8 +45,11 @@ pnpm run lint
 pnpm run lint:md
 ```
 
-**Description**: Lints Markdown with markdownlint-cli2  
-**Command**: `markdownlint-cli2 "*.md" "documents/**/*.md"`
+**Description**: Lints Markdown with markdownlint-cli2
+
+```bash
+markdownlint-cli2 "*.md" "documents/**/*.md" "packages/*/README.md" "packages/*/documents/**/*.md"
+```
 
 ### `lint:fix`
 
@@ -150,3 +88,56 @@ pnpm run format:check
 **Description**: Checks formatting without making changes  
 **Command**: `biome format .`  
 **Usage**: In CI/CD for verification without auto-fix
+
+## Delegated scripts
+
+Each command is `pnpm -r --if-present <name>`. `clean` and `typecheck` also use `--parallel`.
+
+### `build`
+
+```bash
+pnpm run build
+```
+
+Runs `build` in every package that defines it (the plugin).
+
+### `clean`
+
+```bash
+pnpm run clean
+```
+
+Runs `clean` in the plugin (`dist`) and the playground (`.next`) in parallel.
+
+### `typecheck`
+
+```bash
+pnpm run typecheck
+```
+
+Runs `typecheck` in the plugin and the playground in parallel. The playground still needs a
+built plugin (`packages/plugin/dist`); plugin `tsc -b` writes `.tsbuild/`, not `dist/`.
+
+### `test`
+
+```bash
+pnpm run test
+```
+
+Runs `test` in every package that defines it (the plugin).
+
+### `test:watch`
+
+```bash
+pnpm run test:watch
+```
+
+Watch mode; only the plugin has this script.
+
+### `test:coverage`
+
+```bash
+pnpm run test:coverage
+```
+
+Coverage; only the plugin has this script.

@@ -1,0 +1,14 @@
+@layer payload-default {
+  .cutticat-monitor-system-card__hostname {
+    font-size: 1.35rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cutticat-monitor-system-card__facts {
+    display: grid;
+    gap: 0.85rem 1.25rem;
+    margin-top: 0.35rem;
+  }
+}

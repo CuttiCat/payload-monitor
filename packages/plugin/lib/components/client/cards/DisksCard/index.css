@@ -1,0 +1,7 @@
+@layer payload-default {
+  .cutticat-monitor-disks-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+}

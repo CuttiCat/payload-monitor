@@ -1,0 +1,29 @@
+@layer payload-default {
+  .cutticat-monitor-fact {
+    display: flex;
+    gap: 0.45rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .cutticat-monitor-fact__text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .cutticat-monitor-fact__label {
+    color: var(--theme-elevation-800);
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .cutticat-monitor-fact__value {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

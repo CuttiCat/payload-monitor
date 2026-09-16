@@ -1,0 +1,30 @@
+@layer payload-default {
+  .cutticat-monitor-usage-bar {
+    background: var(--theme-elevation-150);
+    border-radius: 2px;
+    height: 8px;
+    margin: 0.5rem 0 0.75rem;
+    overflow: hidden;
+  }
+
+  .cutticat-monitor-usage-bar--compact {
+    height: 6px;
+    margin: 0 0 0.35rem;
+  }
+
+  .cutticat-monitor-usage-bar__fill {
+    height: 100%;
+  }
+
+  .cutticat-monitor-usage-bar[data-tone="ok"] .cutticat-monitor-usage-bar__fill {
+    background: var(--theme-success-500);
+  }
+
+  .cutticat-monitor-usage-bar[data-tone="warn"] .cutticat-monitor-usage-bar__fill {
+    background: var(--theme-warning-500);
+  }
+
+  .cutticat-monitor-usage-bar[data-tone="danger"] .cutticat-monitor-usage-bar__fill {
+    background: var(--theme-error-500);
+  }
+}

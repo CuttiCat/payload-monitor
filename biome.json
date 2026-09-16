@@ -5,6 +5,15 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+  "files": {
+    "includes": [
+      "**",
+      "!**/admin/importMap.js",
+      "!**/next-env.d.ts",
+      "!**/fixtures/payload/types.ts",
+      "!**/src/payload/types.ts"
+    ]
+  },
   "assist": {
     "enabled": true,
     "actions": {

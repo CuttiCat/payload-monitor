@@ -1,0 +1,127 @@
+"use client"
+
+import { useCallback, useEffect, useState, type FC } from "react"
+import { clsx } from "clsx"
+import { Banner, ShimmerEffect } from "@payloadcms/ui"
+import type { FullyUndefinable } from "@cutticat/types"
+import {
+  CpuCard,
+  DisksCard,
+  EventLoopCard,
+  MemoryCard,
+  ProcessCard,
+  SystemCard,
+} from "@/components/client/cards/index.js"
+import { Toolbar } from "@/components/client/chrome/index.js"
+import { defaultSnapshotsPollIntervalMs, useSnapshots, useTranslation } from "@/hooks/index.js"
+import { narrowSnapshotSamples } from "@/utils/index.js"
+import { readStoredPollInterval, writeStoredPollInterval } from "./storage.js"
+import "./index.css"
+
+// Types
+
+/** Props for {@link ViewClient}. */
+export type ViewClientProps = {
+  apiPath: string
+} & FullyUndefinable<{
+  /** Samples kept in the page ring buffer. */
+  historyLimit: number
+  /** Interval presets, in milliseconds. */
+  intervalPresents: readonly number[]
+  /** Extra class names for the root element. */
+  className: string
+}>
+
+// Constants
+
+/** Samples kept in the page ring buffer. */
+export const defaultViewClientHistoryLimit = 120
+
+const baseClass = "cutticat-monitor-view"
+
+// Component
+
+/**
+ * Monitor view: poll controls, in-memory history, and metric cards.
+ */
+export const ViewClient: FC<ViewClientProps> = ({
+  apiPath,
+  className,
+  intervalPresents,
+  historyLimit = defaultViewClientHistoryLimit,
+}) => {
+  const { t } = useTranslation()
+
+  // State
+
+  const [intervalMs, setIntervalMs] = useState(defaultSnapshotsPollIntervalMs)
+  const [live, setLive] = useState(true)
+  const { error, reload, snapshots } = useSnapshots(apiPath, { historyLimit, intervalMs, live })
+  const snapshot = snapshots.at(-1)?.value
+
+  // Effects
+
+  useEffect(() => {
+    setIntervalMs(readStoredPollInterval())
+  }, [])
+
+  // Handlers
+
+  const handleIntervalChange = useCallback((next: number) => {
+    setIntervalMs(next)
+    writeStoredPollInterval(next)
+  }, [])
+
+  const handleRefresh = useCallback(() => {
+    reload()
+  }, [reload])
+
+  // Rendering
+
+  if (snapshot == null && error == null) return <ShimmerEffect height={12} width="100%" />
+  if (snapshot == null) return <Banner type="error">{error ?? t("requestFailed")}</Banner>
+
+  const { disks, cpu, eventLoop, memory, process, host } = snapshot
+  const hasDisks = disks != null && disks.length > 0
+  const hasKpis = cpu != null || eventLoop != null || memory != null || process != null
+
+  return (
+    <div className={clsx(baseClass, className)}>
+      <Toolbar
+        intervalMs={intervalMs}
+        live={live}
+        onIntervalChange={handleIntervalChange}
+        onLiveChange={setLive}
+        onRefresh={handleRefresh}
+        intervalPresents={intervalPresents}
+      />
+
+      {error && <Banner type="error">{error}</Banner>}
+
+      {hasKpis && (
+        <div className={`${baseClass}__kpis`}>
+          {cpu && <CpuCard samples={narrowSnapshotSamples(snapshots, "cpu")} />}
+          {memory && <MemoryCard samples={narrowSnapshotSamples(snapshots, "memory")} />}
+          {eventLoop && <EventLoopCard samples={narrowSnapshotSamples(snapshots, "eventLoop")} />}
+          {process && <ProcessCard samples={narrowSnapshotSamples(snapshots, "process")} />}
+        </div>
+      )}
+
+      {(host || hasDisks) && (
+        <div className={`${baseClass}__pair`}>
+          {host && (
+            <div className={`${baseClass}__pair-item`}>
+              <SystemCard host={host} />
+            </div>
+          )}
+
+          {hasDisks && (
+            <div className={`${baseClass}__pair-item`}>
+              <DisksCard disks={disks} />
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}

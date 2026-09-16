@@ -1,0 +1,44 @@
+@layer payload-default {
+  .cutticat-monitor-widget__kpis {
+    display: grid;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .cutticat-monitor-widget__kpi {
+    min-width: 0;
+  }
+
+  .cutticat-monitor-widget__kpi-label {
+    align-items: center;
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .cutticat-monitor-widget__kpi-value {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .cutticat-monitor-widget__footer {
+    border-top: 1px solid var(--theme-elevation-150);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 0.35rem;
+    padding-top: 0.75rem;
+  }
+
+  .cutticat-monitor-widget__facts {
+    display: grid;
+    gap: 0.75rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+
+  .cutticat-monitor-widget__disks {
+    display: grid;
+    gap: 0.75rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}

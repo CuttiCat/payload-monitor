@@ -1,0 +1,9 @@
+@layer payload-default {
+  .cutticat-monitor-sparkline {
+    height: 132px;
+    margin-top: auto;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+}

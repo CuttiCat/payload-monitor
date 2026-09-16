@@ -1,90 +1,48 @@
 # @cutticat/payload-monitor
 
-Live host metrics in the [Payload CMS](https://payloadcms.com/) 3 admin panel: memory, CPU, disk,
-and uptime. Each request is a fresh snapshot — nothing is stored.
+pnpm workspace for the Payload CMS monitor plugin and a local admin playground.
 
-## Contents
+## Packages
 
-- [Overview](#overview)
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [API](#api)
-- [Documentation](#documentation)
-- [Requirements](#requirements)
+- [`packages/plugin`](./packages/plugin) — `@cutticat/payload-monitor`, published to npm
+- [`packages/dev`](./packages/dev) — `@cutticat/payload-monitor-dev`, Payload 3 + Next playground
+  (not published)
 
-## Overview
+The workspace root is `@cutticat/payload-monitor-root` (`private`).
 
-The plugin adds a **Monitor** page to the admin sidebar (`/admin/monitor`) and a GET endpoint at
-`/api/cutticat-monitor` (logged-in users only). Numbers come from Node (`os`, `fs.statfs`,
-`process`, `perf_hooks`). No extra mount, sidecar, or npm metrics package.
-
-On a typical Linux Docker host those calls already describe the machine: `/proc` is the kernel,
-`statfs` on a volume is the backing disk. The first CPU sample has no interval yet, so
-`cpu.percent` is omitted until the next poll (every 5 seconds in the UI).
-
-## Installation
+## Development
 
 ```bash
-pnpm add @cutticat/payload-monitor
+pnpm install
 ```
 
-Peers: `payload`, `@payloadcms/next`, `@payloadcms/ui`, `react`, `react-dom` (Payload 3.62–3.x).
-
-After adding the plugin, regenerate the admin import map:
+Then work inside a package:
 
 ```bash
-pnpm payload generate:importmap
+cd packages/plugin
+pnpm run build
+pnpm run test
 ```
 
-## Quick start
-
-```typescript
-import { buildConfig } from "payload"
-import { payloadMonitorPlugin } from "@cutticat/payload-monitor"
-
-export default buildConfig({
-  // ...
-  plugins: [
-    payloadMonitorPlugin({
-      disks: ["./data"],
-    }),
-  ],
-})
+```bash
+cd packages/plugin
+pnpm run build
+cd ../dev
+pnpm dev
 ```
 
-`disks` defaults to `[process.cwd()]`. Point it at the directory that actually holds uploads or the
-database files.
-
-## API
-
-```typescript
-import {
-  collectMonitorSnapshot,
-  payloadMonitorPlugin,
-} from "@cutticat/payload-monitor"
-import type { MonitorSnapshot, PayloadMonitorPluginOptions } from "@cutticat/payload-monitor"
-```
-
-| Export | Role |
-| --- | --- |
-| `payloadMonitorPlugin(options?)` | Payload plugin: endpoint, view, nav link, en/ru labels |
-| `collectMonitorSnapshot(options?)` | Same snapshot the endpoint returns, without HTTP |
-| `PayloadMonitorPluginOptions` | `{ disks?: string[] }` |
-| `MonitorSnapshot` | JSON body of `GET /api/cutticat-monitor` |
-
-Admin components live at `@cutticat/payload-monitor/rsc` (view and nav) and
-`@cutticat/payload-monitor/client` (dashboard). The plugin registers them; do not import them from
-application code.
+See [CONTRIBUTING.md](./documents/CONTRIBUTING.md).
 
 ## Documentation
 
-- [Project structure](./documents/STRUCTURE.md)
-- [Scripts](./documents/SCRIPTS.md)
+- [Plugin README (npm)](./packages/plugin/README.md)
+- [Playground README](./packages/dev/README.md)
+- [Workspace structure](./documents/STRUCTURE.md)
+- [Workspace scripts](./documents/SCRIPTS.md)
 - [Style guide](./documents/STYLE_GUIDE.md)
 - [Contributing](./documents/CONTRIBUTING.md)
 
 ## Requirements
 
-- Node.js >= 22.0.0
+- Node.js >= 22.18.0
 - pnpm >= 10.17.0
-- Payload CMS 3.62 or later (3.x)

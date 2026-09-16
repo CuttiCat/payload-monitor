@@ -1,0 +1,121 @@
+{
+  "name": "@cutticat/payload-monitor",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "2.0.0",
+  "description": "Live host metrics (memory, CPU, disk, uptime) in the Payload CMS admin panel",
+  "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "https://gitflic.ru/project/cutticat-npm/payload-monitor"
+  },
+  "homepage": "https://cutticat.com",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "plugin",
+    "monitor",
+    "metrics",
+    "admin",
+    "cutticat"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "clean": "rimraf ./dist ./.tsbuild ./LICENSE.txt",
+    "prepack": "cp ../../LICENSE.txt LICENSE.txt && md-url-map pack",
+    "postpack": "git checkout -- README.md",
+    "build": "tsc --noEmit -p ./tsconfig.build.json && tsdown",
+    "typecheck": "tsc -b",
+    "generate:fixture-payload-types": "cd tests/fixtures/payload && PAYLOAD_CONFIG_PATH=config.ts payload generate:types",
+    "test": "tsx --tsconfig tsconfig.test.json --test --test-concurrency=1 --test-force-exit \"./tests/**/*.test.ts\"",
+    "test:watch": "tsx --tsconfig tsconfig.test.json --test --test-concurrency=1 --watch \"./tests/**/*.test.ts\"",
+    "test:coverage": "tsx --tsconfig tsconfig.test.json --test --test-concurrency=1 --test-force-exit --experimental-test-coverage \"./tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@cutticat/ms": "^1.1.0",
+    "@cutticat/types": "^1.10.0",
+    "@cutticat/zod-extras": "^2.4.1",
+    "bytes": "^3.1.2",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.46.0",
+    "recharts": "^3.10.1",
+    "resolve-pkg": "^3.0.1",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@cutticat/md-url-map": "^1.0.0",
+    "@payloadcms/db-sqlite": "3.88.0",
+    "@payloadcms/next": "3.88.0",
+    "@payloadcms/translations": "3.88.0",
+    "@payloadcms/ui": "3.88.0",
+    "@tsdown/css": "0.23.0",
+    "@types/bytes": "^3.1.6",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.14",
+    "next": "16.3.0",
+    "payload": "3.88.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "rimraf": "^6.1.0",
+    "tsdown": "0.23.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@payloadcms/next": ">=3.80.0 <4.0.0",
+    "@payloadcms/translations": ">=3.80.0 <4.0.0",
+    "@payloadcms/ui": ">=3.80.0 <4.0.0",
+    "next": ">=15.0.0",
+    "payload": ">=3.80.0 <4.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/plugin/index.d.mts",
+      "import": "./dist/plugin/index.mjs",
+      "default": "./dist/plugin/index.mjs"
+    },
+    "./schemas": {
+      "types": "./dist/schemas/index.d.ts",
+      "import": "./dist/schemas/index.js",
+      "default": "./dist/schemas/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "default": "./dist/utils/index.js"
+    },
+    "./collectors": {
+      "types": "./dist/collectors/index.d.mts",
+      "import": "./dist/collectors/index.mjs",
+      "default": "./dist/collectors/index.mjs"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.js",
+      "default": "./dist/hooks/index.js"
+    },
+    "./components/client": {
+      "types": "./dist/components/client/index.d.ts",
+      "import": "./dist/components/client/index.js",
+      "default": "./dist/components/client/index.js"
+    },
+    "./components/server": {
+      "types": "./dist/components/server/index.d.mts",
+      "import": "./dist/components/server/index.mjs",
+      "default": "./dist/components/server/index.mjs"
+    }
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "license": "MIT"
+}

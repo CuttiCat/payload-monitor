@@ -1,0 +1,6 @@
+@layer payload-default {
+  .cutticat-monitor-icon {
+    color: var(--theme-elevation-800);
+    flex-shrink: 0;
+  }
+}

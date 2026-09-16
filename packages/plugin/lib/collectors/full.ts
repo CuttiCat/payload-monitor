@@ -1,0 +1,50 @@
+import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
+import type { Snapshot } from "@/schemas/Snapshot.js"
+import { collectCpu } from "./cpu.js"
+import { collectDisks } from "./disks.js"
+import { collectEventLoop } from "./event-loop.js"
+import { collectHost } from "./host.js"
+import { collectMemory } from "./memory.js"
+import { collectProcess } from "./process.js"
+
+/**
+ * Snapshot keys that {@link collectSnapshot} may skip.
+ *
+ * Known domains autocomplete. `(string & {})` also accepts any string, so
+ * custom keys can be listed before they exist on the snapshot type.
+ */
+export type CollectSnapshotExclude = (keyof Snapshot & string) | (string & {})
+
+/** Options for {@link collectSnapshot}. */
+export type CollectSnapshotOptions = FullyUndefinable<{
+  /** Filesystem paths to measure with `statfs`. Defaults to `[process.cwd()]`. */
+  disks: string[]
+  /** Snapshot keys to skip. Unknown names are ignored. */
+  exclude: CollectSnapshotExclude[]
+}>
+
+/**
+ * Reads a live host/process snapshot. Nothing is stored.
+ *
+ * CPU percent is a delta against the previous call in this process, so the
+ * first result omits `cpu.percent`.
+ *
+ * @param options - Collector options. `disks` defaults to `[process.cwd()]`.
+ * @returns A {@link Snapshot} for this moment.
+ */
+export async function collectSnapshot({
+  disks = [process.cwd()],
+  exclude = [],
+}: DeepReadonly<CollectSnapshotOptions> = {}): Promise<Snapshot> {
+  const skip = new Set(exclude)
+  const snapshot: Snapshot = {}
+
+  if (!skip.has("memory")) snapshot.memory = collectMemory()
+  if (!skip.has("process")) snapshot.process = collectProcess()
+  if (!skip.has("cpu")) snapshot.cpu = collectCpu()
+  if (!skip.has("disks")) snapshot.disks = await collectDisks(disks)
+  if (!skip.has("eventLoop")) snapshot.eventLoop = collectEventLoop()
+  if (!skip.has("host")) snapshot.host = await collectHost()
+
+  return snapshot
+}
