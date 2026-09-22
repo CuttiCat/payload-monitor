@@ -31,7 +31,7 @@
     "clean": "rimraf ./dist ./.tsbuild ./LICENSE.txt",
     "prepack": "cp ../../LICENSE.txt LICENSE.txt && md-url-map pack",
     "postpack": "git checkout -- README.md",
-    "build": "tsc --noEmit -p ./tsconfig.build.json && tsdown",
+    "build": "tsc --noEmit -p ./tsconfig.build.json && tsdown --concurrency 1",
     "typecheck": "tsc -b",
     "generate:fixture-payload-types": "cd tests/fixtures/payload && PAYLOAD_CONFIG_PATH=config.ts payload generate:types",
     "test": "tsx --tsconfig tsconfig.test.json --test --test-concurrency=1 --test-force-exit \"./tests/**/*.test.ts\"",
