@@ -3,7 +3,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Live host metrics (memory, CPU, disk, uptime) in the Payload CMS admin panel",
   "author": "Maksim Victorovich Fomin",
   "repository": {
@@ -50,7 +50,7 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@cutticat/md-url-map": "^1.0.0",
+    "@cutticat/md-url-map": "^2.0.0",
     "@payloadcms/db-sqlite": "3.88.0",
     "@payloadcms/next": "3.88.0",
     "@payloadcms/translations": "3.88.0",

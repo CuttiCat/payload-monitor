@@ -49,7 +49,8 @@ tarball includes it (`files` is only `dist/**`; npm still packs `LICENSE.txt` ne
 **Command**: `cp ../../LICENSE.txt LICENSE.txt && md-url-map pack`
 
 `postpack` restores `README.md` (`git checkout -- README.md`). Relative README
-links become GitFlic blob URLs for npm.
+links become GitFlic blob URLs. Inline images become raw file URLs, so npm can
+show them.
 
 ### `typecheck`
 
