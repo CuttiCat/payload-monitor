@@ -3,7 +3,6 @@
 import { useCallback, type FC, type PropsWithChildren } from "react"
 import { clsx } from "clsx"
 import {
-  Activity,
   Box,
   Clock,
   Cpu,
@@ -53,19 +52,20 @@ const baseClass = "cutticat-monitor-widget"
 // Component
 
 /**
- * Dashboard widget: current numbers for CPU, memory, event loop, process, host,
- * and disks. Polls every 5 seconds. No history, interval control, or charts.
+ * Dashboard widget: section heading, then current numbers for CPU, memory, event loop,
+ * process, host, and disks. Polls every 5 seconds. No history, interval control, or charts.
  */
 export const WidgetClient: FC<WidgetClientProps> = ({ apiPath, className }) => {
   // State
 
   const { t } = useTranslation()
 
-  const WidgetCard = useCallback(
+  const WidgetFrame = useCallback(
     ({ children }: PropsWithChildren) => (
-      <Card className={clsx(baseClass, className)} icon={Activity} title={t("navLabel")}>
-        {children}
-      </Card>
+      <div className={clsx(baseClass, className)}>
+        <h2 className={`${baseClass}__label`}>{t("navLabel")}</h2>
+        <Card>{children}</Card>
+      </div>
     ),
     [className, t]
   )
@@ -79,18 +79,18 @@ export const WidgetClient: FC<WidgetClientProps> = ({ apiPath, className }) => {
 
   if (snapshot == null && error == null)
     return (
-      <WidgetCard>
+      <WidgetFrame>
         <ShimmerEffect height={8} width="100%" />
-      </WidgetCard>
+      </WidgetFrame>
     )
 
   // - Error rendering
 
   if (snapshot == null)
     return (
-      <WidgetCard>
+      <WidgetFrame>
         <Banner type="error">{error ?? t("requestFailed")}</Banner>
-      </WidgetCard>
+      </WidgetFrame>
     )
 
   // - KPI collecting
@@ -173,7 +173,7 @@ export const WidgetClient: FC<WidgetClientProps> = ({ apiPath, className }) => {
   const hasFooter = host != null || disks.length > 0
 
   return (
-    <WidgetCard>
+    <WidgetFrame>
       {error && <Banner type="error">{error}</Banner>}
 
       {kpis.length > 0 && (
@@ -215,6 +215,6 @@ export const WidgetClient: FC<WidgetClientProps> = ({ apiPath, className }) => {
           )}
         </div>
       )}
-    </WidgetCard>
+    </WidgetFrame>
   )
 }
