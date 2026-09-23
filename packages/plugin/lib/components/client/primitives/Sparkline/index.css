@@ -2,8 +2,11 @@
   .cutticat-monitor-sparkline {
     height: 132px;
     margin-top: auto;
-    overflow: hidden;
     position: relative;
     width: 100%;
+  }
+
+  .cutticat-monitor-sparkline svg {
+    overflow: visible;
   }
 }
