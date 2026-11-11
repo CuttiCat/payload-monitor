@@ -6,5 +6,5 @@
     "outDir": "./.tsbuild/build",
     "tsBuildInfoFile": "./.tsbuild/build.tsbuildinfo"
   },
-  "include": ["./lib/**/*"]
+  "include": ["./lib/**/*", "./lib/**/*.json"]
 }

@@ -3,7 +3,7 @@ import { Link } from "@payloadcms/ui"
 import type { ServerProps } from "payload"
 import { formatAdminURL } from "payload/shared"
 import { viewKey, viewPath } from "@/plugin/constants.js"
-import { toTranslationKey } from "@/plugin/i18n/index.js"
+import { monitorTranslations } from "@/plugin/i18n/translations.js"
 
 const baseClass = "nav"
 
@@ -16,7 +16,7 @@ export const NavLink: FC<ServerProps> = ({ i18n, payload, viewType }) => {
     adminRoute: payload.config.routes.admin,
     path: viewPath,
   })
-  const label = i18n.t(toTranslationKey("navLabel"))
+  const label = monitorTranslations.t(i18n, "navLabel")
   const isCurrent = viewType === viewKey
   const inner = (
     <>

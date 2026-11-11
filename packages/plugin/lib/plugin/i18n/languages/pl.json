@@ -1,0 +1,22 @@
+{
+  "navLabel": "Monitor",
+  "live": "Na żywo",
+  "paused": "Wstrzymane",
+  "refresh": "Odśwież",
+  "cpu": "CPU",
+  "memory": "Pamięć",
+  "eventLoop": "Pętla zdarzeń",
+  "system": "System",
+  "process": "Proces",
+  "disks": "Dyski",
+  "cores_one": "{{count}} rdzeń",
+  "cores_few": "{{count}} rdzenie",
+  "cores_many": "{{count}} rdzeni",
+  "cores_other": "{{count}} rdzenia",
+  "load": "Obciążenie",
+  "heap": "Sterta",
+  "uptime": "Czas pracy",
+  "hostname": "Nazwa hosta",
+  "max": "maks.",
+  "requestFailed": "Żądanie nie powiodło się"
+}

@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitör",
+  "live": "Canlı",
+  "paused": "Duraklatıldı",
+  "refresh": "Yenile",
+  "cpu": "İşlemci",
+  "memory": "Bellek",
+  "eventLoop": "Olay döngüsü",
+  "system": "Sistem",
+  "process": "Süreç",
+  "disks": "Diskler",
+  "cores_one": "{{count}} çekirdek",
+  "cores_other": "{{count}} çekirdek",
+  "load": "Yük",
+  "heap": "Heap",
+  "uptime": "Çalışma süresi",
+  "hostname": "Ana bilgisayar adı",
+  "max": "maks.",
+  "requestFailed": "İstek başarısız"
+}

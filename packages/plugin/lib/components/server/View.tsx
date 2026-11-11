@@ -6,7 +6,7 @@ import { formatAdminURL } from "payload/shared"
 import type { FC, ReactElement } from "react"
 import { ViewClient } from "@/components/client/ViewClient/index.js"
 import { endpointPath, viewKey, viewPath } from "@/plugin/constants.js"
-import { toTranslationKey } from "@/plugin/i18n/index.js"
+import { monitorTranslations } from "@/plugin/i18n/translations.js"
 
 /**
  * Admin view for live host metrics. Wraps {@link DefaultTemplate} so the
@@ -45,7 +45,7 @@ export const View: FC<AdminViewServerProps> = ({
     relative: true,
     serverURL: req.payload.config.serverURL,
   })
-  const label = req.i18n.t(toTranslationKey("navLabel"))
+  const label = monitorTranslations.t(req.i18n, "navLabel")
 
   return (
     <DefaultTemplate

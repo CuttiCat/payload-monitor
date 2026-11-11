@@ -1,0 +1,22 @@
+{
+  "navLabel": "Monitor",
+  "live": "Naživo",
+  "paused": "Pozastavené",
+  "refresh": "Obnoviť",
+  "cpu": "CPU",
+  "memory": "Pamäť",
+  "eventLoop": "Slučka udalostí",
+  "system": "Systém",
+  "process": "Proces",
+  "disks": "Disky",
+  "cores_one": "{{count}} jadro",
+  "cores_few": "{{count}} jadrá",
+  "cores_many": "{{count}} jadra",
+  "cores_other": "{{count}} jadier",
+  "load": "Záťaž",
+  "heap": "Halda",
+  "uptime": "Čas behu",
+  "hostname": "Názov hostiteľa",
+  "max": "max.",
+  "requestFailed": "Požiadavka zlyhala"
+}

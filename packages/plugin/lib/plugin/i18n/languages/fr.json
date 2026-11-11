@@ -1,0 +1,21 @@
+{
+  "navLabel": "Moniteur",
+  "live": "En direct",
+  "paused": "En pause",
+  "refresh": "Actualiser",
+  "cpu": "CPU",
+  "memory": "Mémoire",
+  "eventLoop": "Boucle d’événements",
+  "system": "Système",
+  "process": "Processus",
+  "disks": "Disques",
+  "cores_one": "{{count}} cœur",
+  "cores_many": "{{count}} de cœurs",
+  "cores_other": "{{count}} cœurs",
+  "load": "Charge",
+  "heap": "Tas",
+  "uptime": "Temps de fonctionnement",
+  "hostname": "Nom d’hôte",
+  "max": "max.",
+  "requestFailed": "Échec de la requête"
+}

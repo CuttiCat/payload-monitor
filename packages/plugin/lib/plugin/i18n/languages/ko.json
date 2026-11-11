@@ -1,0 +1,19 @@
+{
+  "navLabel": "모니터",
+  "live": "실시간",
+  "paused": "일시 중지",
+  "refresh": "새로고침",
+  "cpu": "CPU",
+  "memory": "메모리",
+  "eventLoop": "이벤트 루프",
+  "system": "시스템",
+  "process": "프로세스",
+  "disks": "디스크",
+  "cores_other": "{{count}}코어",
+  "load": "부하",
+  "heap": "힙",
+  "uptime": "가동 시간",
+  "hostname": "호스트 이름",
+  "max": "최대",
+  "requestFailed": "요청 실패"
+}

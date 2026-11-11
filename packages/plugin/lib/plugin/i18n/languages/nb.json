@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Direkte",
+  "paused": "Pauset",
+  "refresh": "Oppdater",
+  "cpu": "CPU",
+  "memory": "Minne",
+  "eventLoop": "Hendelsesløkke",
+  "system": "System",
+  "process": "Prosess",
+  "disks": "Disker",
+  "cores_one": "{{count}} kjerne",
+  "cores_other": "{{count}} kjerner",
+  "load": "Last",
+  "heap": "Heap",
+  "uptime": "Oppetid",
+  "hostname": "Vertsnavn",
+  "max": "maks.",
+  "requestFailed": "Forespørselen mislyktes"
+}

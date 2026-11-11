@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Live",
+  "paused": "Paused",
+  "refresh": "Refresh",
+  "cpu": "CPU",
+  "memory": "Memory",
+  "eventLoop": "Event loop",
+  "system": "System",
+  "process": "Process",
+  "disks": "Disks",
+  "cores_one": "{{count}} core",
+  "cores_other": "{{count}} cores",
+  "load": "Load",
+  "heap": "Heap",
+  "uptime": "Uptime",
+  "hostname": "Hostname",
+  "max": "max",
+  "requestFailed": "Request failed"
+}

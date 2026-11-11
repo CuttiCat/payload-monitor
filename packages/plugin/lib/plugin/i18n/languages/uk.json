@@ -1,0 +1,22 @@
+{
+  "navLabel": "Монітор",
+  "live": "Активно",
+  "paused": "Пауза",
+  "refresh": "Оновити",
+  "cpu": "ЦП",
+  "memory": "Пам’ять",
+  "eventLoop": "Цикл подій",
+  "system": "Система",
+  "process": "Процес",
+  "disks": "Диски",
+  "cores_one": "{{count}} ядро",
+  "cores_few": "{{count}} ядра",
+  "cores_many": "{{count}} ядер",
+  "cores_other": "{{count}} ядра",
+  "load": "Навантаження",
+  "heap": "Купа",
+  "uptime": "Час роботи",
+  "hostname": "Ім’я хоста",
+  "max": "макс.",
+  "requestFailed": "Помилка запиту"
+}

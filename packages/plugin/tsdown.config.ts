@@ -1,3 +1,4 @@
+import { dynamicImportVarsPlugin, importGlobPlugin } from "rolldown/experimental"
 import { defineConfig } from "tsdown"
 
 const shared = {
@@ -14,6 +15,8 @@ const shared = {
     moduleLevelDirective: false,
     pluginTimings: false,
   },
+  // Language files load with a template `import()`; these turn it into one import per file
+  plugins: [dynamicImportVarsPlugin(), importGlobPlugin()],
 } as const
 
 export default defineConfig([

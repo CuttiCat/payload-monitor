@@ -1,0 +1,22 @@
+{
+  "navLabel": "Monitorius",
+  "live": "Tiesiogiai",
+  "paused": "Pristabdyta",
+  "refresh": "Atnaujinti",
+  "cpu": "CPU",
+  "memory": "Atmintis",
+  "eventLoop": "Įvykių ciklas",
+  "system": "Sistema",
+  "process": "Procesas",
+  "disks": "Diskai",
+  "cores_one": "{{count}} branduolys",
+  "cores_few": "{{count}} branduoliai",
+  "cores_many": "{{count}} branduolio",
+  "cores_other": "{{count}} branduolių",
+  "load": "Apkrova",
+  "heap": "Heap",
+  "uptime": "Veikimo laikas",
+  "hostname": "Pagrindinio kompiuterio vardas",
+  "max": "maks.",
+  "requestFailed": "Užklausa nepavyko"
+}

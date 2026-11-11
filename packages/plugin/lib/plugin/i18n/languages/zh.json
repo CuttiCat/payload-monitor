@@ -1,0 +1,19 @@
+{
+  "navLabel": "监控",
+  "live": "实时",
+  "paused": "已暂停",
+  "refresh": "刷新",
+  "cpu": "CPU",
+  "memory": "内存",
+  "eventLoop": "事件循环",
+  "system": "系统",
+  "process": "进程",
+  "disks": "磁盘",
+  "cores_other": "{{count}} 核",
+  "load": "负载",
+  "heap": "堆",
+  "uptime": "运行时间",
+  "hostname": "主机名",
+  "max": "最大",
+  "requestFailed": "请求失败"
+}

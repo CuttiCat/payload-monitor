@@ -2,7 +2,9 @@ import assert from "node:assert"
 import { test } from "node:test"
 import type { Config } from "payload"
 import { endpointPath, viewKey, viewPath, widgetSlug } from "@/plugin/constants.js"
-import { translations } from "@/plugin/i18n/index.js"
+import deMessages from "@/plugin/i18n/languages/de.json" with { type: "json" }
+import enMessages from "@/plugin/i18n/languages/en.json" with { type: "json" }
+import ruMessages from "@/plugin/i18n/languages/ru.json" with { type: "json" }
 import { monitorPlugin } from "@/plugin/plugin.js"
 
 test("monitorPlugin registers endpoint, view and nav link", async () => {
@@ -30,22 +32,21 @@ test("monitorPlugin registers endpoint, view and nav link", async () => {
   assert.strictEqual(config.admin?.dependencies, undefined)
 })
 
-test("monitorPlugin registers translations", async () => {
+test("monitorPlugin registers translations for the host languages", async () => {
   const plugin = monitorPlugin()
   const config = await plugin({
     secret: "test",
     collections: [],
+    i18n: { supportedLanguages: { en: {}, ru: {}, de: {} } },
   } as unknown as Config)
   const i18nTranslations = config.i18n?.translations as
     | Record<string, { cutticat?: { monitor?: { navLabel?: string } } } | undefined>
     | undefined
 
-  for (const locale of Object.keys(translations) as (keyof typeof translations & string)[]) {
-    assert.strictEqual(
-      i18nTranslations?.[locale]?.cutticat?.monitor?.navLabel,
-      translations[locale].cutticat.monitor.navLabel
-    )
-  }
+  assert.deepStrictEqual(Object.keys(i18nTranslations ?? {}).sort(), ["de", "en", "ru"])
+  assert.strictEqual(i18nTranslations?.en?.cutticat?.monitor?.navLabel, enMessages.navLabel)
+  assert.strictEqual(i18nTranslations?.ru?.cutticat?.monitor?.navLabel, ruMessages.navLabel)
+  assert.strictEqual(i18nTranslations?.de?.cutticat?.monitor?.navLabel, deMessages.navLabel)
 })
 
 test("monitorPlugin registers the widget", async () => {
@@ -68,6 +69,7 @@ test("monitorPlugin keeps host cutticat.monitor translations", async () => {
     secret: "test",
     collections: [],
     i18n: {
+      supportedLanguages: { en: {}, ru: {} },
       translations: {
         en: {
           general: { dashboard: "Home" },
@@ -85,7 +87,7 @@ test("monitorPlugin keeps host cutticat.monitor translations", async () => {
 
   assert.strictEqual(en?.cutticat?.monitor?.navLabel, "Metrics")
   assert.strictEqual(en?.general?.dashboard, "Home")
-  assert.strictEqual(ru?.cutticat?.monitor?.navLabel, translations.ru.cutticat.monitor.navLabel)
+  assert.strictEqual(ru?.cutticat?.monitor?.navLabel, ruMessages.navLabel)
 })
 
 test("monitorPlugin skips the page when admin.page is false", async () => {

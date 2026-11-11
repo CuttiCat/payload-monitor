@@ -28,6 +28,9 @@ Node and RSC graphs.
   - `lib/` — library source
     - `index.ts` — `@cutticat/payload-monitor` (plugin)
     - `plugin/` — `monitorPlugin`, HTTP handler, route constants, i18n, options
+      - `i18n/` — `@cutticat/payload-i18n` copy
+        - `translations.ts` — `monitorTranslations`: namespace, language list, loader
+        - `languages/` — one JSON file per Payload language; `plugin.ts` loads them on the server
     - `collectors/` — `collectSnapshot` and per-domain `collect*`
     - `schemas/` — snapshot Zod schemas (`Schema` + inferred type)
       - `usage/` — occupancy factory, unitless usage, bytes usage
@@ -81,7 +84,7 @@ Node and RSC graphs.
   `BytesUsage`
 - **`/hooks`** — `useSnapshots` (poll + ring buffer of `Sample<Snapshot>`; default length 1,
   interval `defaultSnapshotsPollIntervalMs` / 5s) and
-  `useTranslation` (Payload `useTranslation` with `t()` scoped to `cutticat.monitor`).
+  `useTranslation` (`useTranslation(monitorTranslations)` from `@cutticat/payload-i18n/client`).
   Client-only (`platform: "browser"`). The client graph still imports the source via
   `@/hooks/index.js`
 - **`/components/client`** — entry points `ViewClient` (view: history +
@@ -129,4 +132,8 @@ separate subpaths so a Node import of the plugin cannot evaluate RSC or `'use cl
   leaves `@layer payload-default` as written. A folder with both `index.tsx` and
   `index.css` currently emits `index2.js` beside `index.css`
   ([tsdown#912](https://github.com/rolldown/tsdown/issues/912)); the public barrel
-  rewrites those specifiers. `package.json` `sideEffects` lists `**/*.css`.
+  rewrites those specifiers. `package.json` `sideEffects` lists `**/*.css`. The rolldown
+  plugins `dynamicImportVarsPlugin` and `importGlobPlugin` turn the template `import()` of
+  `i18n/languages/*.json` into one import per file and compile each file into a module, so
+  every target that includes `translations.ts` carries the languages without copying
+- **tsconfig.build.json** — also lists `lib/**/*.json` for the language files

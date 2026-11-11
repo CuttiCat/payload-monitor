@@ -1,0 +1,20 @@
+{
+  "navLabel": "கண்காணிப்பு",
+  "live": "நேரலை",
+  "paused": "இடைநிறுத்தம்",
+  "refresh": "புதுப்பி",
+  "cpu": "CPU",
+  "memory": "நினைவகம்",
+  "eventLoop": "நிகழ்வு வளையம்",
+  "system": "அமைப்பு",
+  "process": "செயல்முறை",
+  "disks": "வட்டுகள்",
+  "cores_one": "{{count}} கோர்",
+  "cores_other": "{{count}} கோர்கள்",
+  "load": "சுமை",
+  "heap": "ஹீப்",
+  "uptime": "இயக்க நேரம்",
+  "hostname": "புரவலன் பெயர்",
+  "max": "அதிகபட்சம்",
+  "requestFailed": "கோரிக்கை தோல்வி"
+}

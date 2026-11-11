@@ -1,0 +1,19 @@
+{
+  "navLabel": "Monitor",
+  "live": "Langsung",
+  "paused": "Dijeda",
+  "refresh": "Muat ulang",
+  "cpu": "CPU",
+  "memory": "Memori",
+  "eventLoop": "Loop peristiwa",
+  "system": "Sistem",
+  "process": "Proses",
+  "disks": "Disk",
+  "cores_other": "{{count}} inti",
+  "load": "Beban",
+  "heap": "Heap",
+  "uptime": "Waktu aktif",
+  "hostname": "Nama host",
+  "max": "maks.",
+  "requestFailed": "Permintaan gagal"
+}

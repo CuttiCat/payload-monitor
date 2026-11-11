@@ -1,0 +1,21 @@
+{
+  "navLabel": "Monitor",
+  "live": "In diretta",
+  "paused": "In pausa",
+  "refresh": "Aggiorna",
+  "cpu": "CPU",
+  "memory": "Memoria",
+  "eventLoop": "Ciclo di eventi",
+  "system": "Sistema",
+  "process": "Processo",
+  "disks": "Dischi",
+  "cores_one": "{{count}} core",
+  "cores_many": "{{count}} di core",
+  "cores_other": "{{count}} core",
+  "load": "Carico",
+  "heap": "Heap",
+  "uptime": "Tempo di attività",
+  "hostname": "Nome host",
+  "max": "max",
+  "requestFailed": "Richiesta non riuscita"
+}

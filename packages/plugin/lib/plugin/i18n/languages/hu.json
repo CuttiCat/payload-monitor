@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Élő",
+  "paused": "Szünetel",
+  "refresh": "Frissítés",
+  "cpu": "CPU",
+  "memory": "Memória",
+  "eventLoop": "Eseményhurok",
+  "system": "Rendszer",
+  "process": "Folyamat",
+  "disks": "Lemezek",
+  "cores_one": "{{count}} mag",
+  "cores_other": "{{count}} mag",
+  "load": "Terhelés",
+  "heap": "Heap",
+  "uptime": "Üzemidő",
+  "hostname": "Gépnév",
+  "max": "max.",
+  "requestFailed": "A kérés sikertelen"
+}

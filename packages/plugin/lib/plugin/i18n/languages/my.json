@@ -1,0 +1,19 @@
+{
+  "navLabel": "မော်နီတာ",
+  "live": "တိုက်ရိုက်",
+  "paused": "ခဏရပ်",
+  "refresh": "ပြန်လည်စတင်",
+  "cpu": "CPU",
+  "memory": "မှတ်ဉာဏ်",
+  "eventLoop": "ဖြစ်ရပ်ကွင်း",
+  "system": "စနစ်",
+  "process": "လုပ်ငန်းစဉ်",
+  "disks": "ဒစ်ခ်များ",
+  "cores_other": "Core {{count}} ခု",
+  "load": "ဝန်",
+  "heap": "Heap",
+  "uptime": "လည်ပတ်ချိန်",
+  "hostname": "ဟော့စ်အမည်",
+  "max": "အများဆုံး",
+  "requestFailed": "တောင်းဆိုမှု မအောင်မြင်ပါ"
+}

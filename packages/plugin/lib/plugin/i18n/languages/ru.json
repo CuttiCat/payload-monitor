@@ -1,0 +1,22 @@
+{
+  "navLabel": "Монитор",
+  "live": "Активно",
+  "paused": "Пауза",
+  "refresh": "Обновить",
+  "cpu": "ЦПУ",
+  "memory": "Память",
+  "eventLoop": "Цикл событий",
+  "system": "Система",
+  "process": "Процесс",
+  "disks": "Диски",
+  "cores_one": "{{count}} ядро",
+  "cores_few": "{{count}} ядра",
+  "cores_many": "{{count}} ядер",
+  "cores_other": "{{count}} ядра",
+  "load": "Нагрузка",
+  "heap": "Куча",
+  "uptime": "Время работы",
+  "hostname": "Имя хоста",
+  "max": "макс.",
+  "requestFailed": "Ошибка запроса"
+}

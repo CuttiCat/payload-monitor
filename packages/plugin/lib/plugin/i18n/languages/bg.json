@@ -1,0 +1,20 @@
+{
+  "navLabel": "Монитор",
+  "live": "На живо",
+  "paused": "Пауза",
+  "refresh": "Опресни",
+  "cpu": "CPU",
+  "memory": "Памет",
+  "eventLoop": "Цикъл на събитията",
+  "system": "Система",
+  "process": "Процес",
+  "disks": "Дискове",
+  "cores_one": "{{count}} ядро",
+  "cores_other": "{{count}} ядра",
+  "load": "Натоварване",
+  "heap": "Хийп",
+  "uptime": "Време на работа",
+  "hostname": "Име на хоста",
+  "max": "макс.",
+  "requestFailed": "Заявката неуспешна"
+}

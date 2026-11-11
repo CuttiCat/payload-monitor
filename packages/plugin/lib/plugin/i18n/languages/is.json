@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Í beinni",
+  "paused": "Í hléi",
+  "refresh": "Endurnýja",
+  "cpu": "CPU",
+  "memory": "Minni",
+  "eventLoop": "Atburðarlykkja",
+  "system": "Kerfi",
+  "process": "Ferli",
+  "disks": "Diskar",
+  "cores_one": "{{count}} kjarni",
+  "cores_other": "{{count}} kjarnar",
+  "load": "Álag",
+  "heap": "Heap",
+  "uptime": "Uppitími",
+  "hostname": "Vélarheiti",
+  "max": "hámark",
+  "requestFailed": "Beiðni mistókst"
+}

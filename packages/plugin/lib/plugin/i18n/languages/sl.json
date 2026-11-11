@@ -1,0 +1,22 @@
+{
+  "navLabel": "Monitor",
+  "live": "V živo",
+  "paused": "Zaustavljeno",
+  "refresh": "Osveži",
+  "cpu": "CPU",
+  "memory": "Pomnilnik",
+  "eventLoop": "Zanka dogodkov",
+  "system": "Sistem",
+  "process": "Proces",
+  "disks": "Diski",
+  "cores_one": "{{count}} jedro",
+  "cores_two": "{{count}} jedri",
+  "cores_few": "{{count}} jedra",
+  "cores_other": "{{count}} jeder",
+  "load": "Obremenitev",
+  "heap": "Kopica",
+  "uptime": "Čas delovanja",
+  "hostname": "Ime gostitelja",
+  "max": "maks.",
+  "requestFailed": "Zahteva ni uspela"
+}

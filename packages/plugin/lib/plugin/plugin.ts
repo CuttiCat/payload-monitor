@@ -1,7 +1,6 @@
-import { deepMergeSimple } from "@payloadcms/translations/utilities"
 import type { Plugin } from "payload"
 import type { DeepReadonly } from "@cutticat/types"
-import { toTranslationKey, translations } from "./i18n/index.js"
+import { monitorTranslations } from "./i18n/translations.js"
 import type { PluginOptions } from "./types/options.js"
 import { endpointPath, slug, viewKey, viewPath, widgetSlug } from "./constants.js"
 import { createHandler } from "./handler.js"
@@ -27,11 +26,10 @@ export function monitorPlugin({
   } = {},
   disks = [process.cwd()],
 }: DeepReadonly<PluginOptions> = {}): Plugin {
-  const plugin: Plugin = config => {
+  const plugin: Plugin = async config => {
     // I18n
 
-    config.i18n ??= {}
-    config.i18n.translations = deepMergeSimple(translations, config.i18n.translations ?? {})
+    await monitorTranslations.apply(config)
 
     // Endpoints
 
@@ -80,7 +78,7 @@ export function monitorPlugin({
             Component: widgetComponent,
             minWidth: "medium",
             maxWidth: "full",
-            label: ({ t }) => t(toTranslationKey("navLabel")),
+            label: monitorTranslations.lazy("navLabel"),
           },
         ],
       }

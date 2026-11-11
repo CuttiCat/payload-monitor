@@ -1,0 +1,21 @@
+{
+  "navLabel": "Monitor",
+  "live": "În direct",
+  "paused": "În pauză",
+  "refresh": "Reîmprospătează",
+  "cpu": "CPU",
+  "memory": "Memorie",
+  "eventLoop": "Buclă de evenimente",
+  "system": "Sistem",
+  "process": "Proces",
+  "disks": "Discuri",
+  "cores_one": "{{count}} nucleu",
+  "cores_few": "{{count}} nuclee",
+  "cores_other": "{{count}} de nuclee",
+  "load": "Încărcare",
+  "heap": "Heap",
+  "uptime": "Timp de funcționare",
+  "hostname": "Nume gazdă",
+  "max": "max.",
+  "requestFailed": "Cererea a eșuat"
+}

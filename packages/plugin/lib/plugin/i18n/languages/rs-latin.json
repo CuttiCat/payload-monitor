@@ -1,0 +1,21 @@
+{
+  "navLabel": "Monitor",
+  "live": "Uživo",
+  "paused": "Pauzirano",
+  "refresh": "Osveži",
+  "cpu": "CPU",
+  "memory": "Memorija",
+  "eventLoop": "Petlja događaja",
+  "system": "Sistem",
+  "process": "Proces",
+  "disks": "Diskovi",
+  "cores_one": "{{count}} jezgro",
+  "cores_few": "{{count}} jezgra",
+  "cores_other": "{{count}} jezgara",
+  "load": "Opterećenje",
+  "heap": "Hip",
+  "uptime": "Vreme rada",
+  "hostname": "Ime hosta",
+  "max": "maks.",
+  "requestFailed": "Zahtev nije uspeo"
+}

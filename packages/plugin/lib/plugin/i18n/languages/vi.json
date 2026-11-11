@@ -1,0 +1,19 @@
+{
+  "navLabel": "Giám sát",
+  "live": "Trực tiếp",
+  "paused": "Tạm dừng",
+  "refresh": "Làm mới",
+  "cpu": "CPU",
+  "memory": "Bộ nhớ",
+  "eventLoop": "Vòng lặp sự kiện",
+  "system": "Hệ thống",
+  "process": "Tiến trình",
+  "disks": "Ổ đĩa",
+  "cores_other": "{{count}} nhân",
+  "load": "Tải",
+  "heap": "Heap",
+  "uptime": "Thời gian hoạt động",
+  "hostname": "Tên máy chủ",
+  "max": "tối đa",
+  "requestFailed": "Yêu cầu thất bại"
+}

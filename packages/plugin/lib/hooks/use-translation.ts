@@ -1,25 +1,16 @@
 "use client"
 
-import { useMemo } from "react"
-import type { TFunction } from "@payloadcms/translations"
-import { useTranslation as usePayloadTranslation } from "@payloadcms/ui"
-import { toTranslationKey } from "@/plugin/i18n/functions.js"
-import type { NamespaceTranslationKeys } from "@/plugin/i18n/types.js"
+import { useTranslation as usePackageTranslation } from "@cutticat/payload-i18n/client"
+import { monitorTranslations } from "@/plugin/i18n/translations.js"
 
 /**
- * Payload `useTranslation` with `t()` scoped to `cutticat.monitor` leaves.
+ * Payload `useTranslation` with `t` scoped to `cutticat.monitor`.
  *
- * @returns The same context as Payload's hook. `t` accepts
- * {@link NamespaceTranslationKeys}.
+ * `t` takes the monitor's message names (`t("cpu")`) and picks plural forms by the admin
+ * language: `t("cores", { count: 21 })`.
+ *
+ * @returns The same context as Payload's hook, with a scoped `t`.
  */
 export function useTranslation() {
-  const payloadTranslation = usePayloadTranslation()
-  const monitorTranslation = useMemo(() => {
-    const t: TFunction<NamespaceTranslationKeys> = (key, options) =>
-      payloadTranslation.t(toTranslationKey(key), options)
-
-    return { ...payloadTranslation, t }
-  }, [payloadTranslation])
-
-  return monitorTranslation
+  return usePackageTranslation(monitorTranslations)
 }

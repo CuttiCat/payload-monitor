@@ -1,0 +1,19 @@
+{
+  "navLabel": "モニター",
+  "live": "ライブ",
+  "paused": "一時停止",
+  "refresh": "更新",
+  "cpu": "CPU",
+  "memory": "メモリ",
+  "eventLoop": "イベントループ",
+  "system": "システム",
+  "process": "プロセス",
+  "disks": "ディスク",
+  "cores_other": "{{count}} コア",
+  "load": "負荷",
+  "heap": "ヒープ",
+  "uptime": "稼働時間",
+  "hostname": "ホスト名",
+  "max": "最大",
+  "requestFailed": "リクエストに失敗しました"
+}

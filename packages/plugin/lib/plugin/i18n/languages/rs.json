@@ -1,0 +1,21 @@
+{
+  "navLabel": "Монитор",
+  "live": "Уживо",
+  "paused": "Паузирано",
+  "refresh": "Освежи",
+  "cpu": "CPU",
+  "memory": "Меморија",
+  "eventLoop": "Петља догађаја",
+  "system": "Систем",
+  "process": "Процес",
+  "disks": "Дискови",
+  "cores_one": "{{count}} језгро",
+  "cores_few": "{{count}} језгра",
+  "cores_other": "{{count}} језгара",
+  "load": "Оптерећење",
+  "heap": "Хип",
+  "uptime": "Време рада",
+  "hostname": "Име хоста",
+  "max": "макс.",
+  "requestFailed": "Захтев није успео"
+}

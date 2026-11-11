@@ -1,0 +1,21 @@
+{
+  "navLabel": "Monitor",
+  "live": "En directe",
+  "paused": "En pausa",
+  "refresh": "Actualitza",
+  "cpu": "CPU",
+  "memory": "Memòria",
+  "eventLoop": "Bucle d’esdeveniments",
+  "system": "Sistema",
+  "process": "Procés",
+  "disks": "Discos",
+  "cores_one": "{{count}} nucli",
+  "cores_many": "{{count}} de nuclis",
+  "cores_other": "{{count}} nuclis",
+  "load": "Càrrega",
+  "heap": "Heap",
+  "uptime": "Temps en marxa",
+  "hostname": "Nom de l’amfitrió",
+  "max": "màx.",
+  "requestFailed": "La sol·licitud ha fallat"
+}

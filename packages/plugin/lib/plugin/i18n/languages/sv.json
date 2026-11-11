@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Live",
+  "paused": "Pausad",
+  "refresh": "Uppdatera",
+  "cpu": "CPU",
+  "memory": "Minne",
+  "eventLoop": "Händelseloop",
+  "system": "System",
+  "process": "Process",
+  "disks": "Diskar",
+  "cores_one": "{{count}} kärna",
+  "cores_other": "{{count}} kärnor",
+  "load": "Belastning",
+  "heap": "Heap",
+  "uptime": "Upptid",
+  "hostname": "Värdnamn",
+  "max": "max",
+  "requestFailed": "Begäran misslyckades"
+}

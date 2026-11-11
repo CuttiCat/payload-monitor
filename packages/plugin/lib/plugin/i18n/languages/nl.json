@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Live",
+  "paused": "Gepauzeerd",
+  "refresh": "Vernieuwen",
+  "cpu": "CPU",
+  "memory": "Geheugen",
+  "eventLoop": "Eventloop",
+  "system": "Systeem",
+  "process": "Proces",
+  "disks": "Schijven",
+  "cores_one": "{{count}} kern",
+  "cores_other": "{{count}} kernen",
+  "load": "Belasting",
+  "heap": "Heap",
+  "uptime": "Bedrijfstijd",
+  "hostname": "Hostnaam",
+  "max": "max.",
+  "requestFailed": "Aanvraag mislukt"
+}

@@ -1,0 +1,21 @@
+{
+  "navLabel": "Monitors",
+  "live": "Tiešraidē",
+  "paused": "Pauzēts",
+  "refresh": "Atsvaidzināt",
+  "cpu": "CPU",
+  "memory": "Atmiņa",
+  "eventLoop": "Notikumu cikls",
+  "system": "Sistēma",
+  "process": "Process",
+  "disks": "Diski",
+  "cores_zero": "{{count}} kodolu",
+  "cores_one": "{{count}} kodols",
+  "cores_other": "{{count}} kodoli",
+  "load": "Slodze",
+  "heap": "Heap",
+  "uptime": "Darbības laiks",
+  "hostname": "Resursdatora nosaukums",
+  "max": "maks.",
+  "requestFailed": "Pieprasījums neizdevās"
+}

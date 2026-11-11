@@ -1,0 +1,21 @@
+{
+  "navLabel": "מוניטור",
+  "live": "חי",
+  "paused": "מושהה",
+  "refresh": "רענון",
+  "cpu": "מעבד",
+  "memory": "זיכרון",
+  "eventLoop": "לולאת אירועים",
+  "system": "מערכת",
+  "process": "תהליך",
+  "disks": "דיסקים",
+  "cores_one": "ליבה אחת",
+  "cores_two": "שתי ליבות",
+  "cores_other": "{{count}} ליבות",
+  "load": "עומס",
+  "heap": "ערימה",
+  "uptime": "זמן פעילות",
+  "hostname": "שם מארח",
+  "max": "מקס׳",
+  "requestFailed": "הבקשה נכשלה"
+}

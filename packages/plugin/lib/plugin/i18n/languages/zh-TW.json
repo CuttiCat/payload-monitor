@@ -1,0 +1,19 @@
+{
+  "navLabel": "監控",
+  "live": "即時",
+  "paused": "已暫停",
+  "refresh": "重新整理",
+  "cpu": "CPU",
+  "memory": "記憶體",
+  "eventLoop": "事件迴圈",
+  "system": "系統",
+  "process": "行程",
+  "disks": "磁碟",
+  "cores_other": "{{count}} 核",
+  "load": "負載",
+  "heap": "堆積",
+  "uptime": "運作時間",
+  "hostname": "主機名稱",
+  "max": "最大",
+  "requestFailed": "請求失敗"
+}

@@ -1,0 +1,20 @@
+{
+  "navLabel": "مانیتور",
+  "live": "زنده",
+  "paused": "متوقف",
+  "refresh": "بازخوانی",
+  "cpu": "سی‌پی‌یو",
+  "memory": "حافظه",
+  "eventLoop": "حلقه رویداد",
+  "system": "سیستم",
+  "process": "فرایند",
+  "disks": "دیسک‌ها",
+  "cores_one": "{{count}} هسته",
+  "cores_other": "{{count}} هسته",
+  "load": "بار",
+  "heap": "هیپ",
+  "uptime": "زمان فعالیت",
+  "hostname": "نام میزبان",
+  "max": "بیشینه",
+  "requestFailed": "درخواست ناموفق بود"
+}

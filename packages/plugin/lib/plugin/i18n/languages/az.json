@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Canlı",
+  "paused": "Pauza",
+  "refresh": "Yenilə",
+  "cpu": "CPU",
+  "memory": "Yaddaş",
+  "eventLoop": "Hadisə döngüsü",
+  "system": "Sistem",
+  "process": "Proses",
+  "disks": "Disklər",
+  "cores_one": "{{count}} nüvə",
+  "cores_other": "{{count}} nüvə",
+  "load": "Yük",
+  "heap": "Heap",
+  "uptime": "İşləmə müddəti",
+  "hostname": "Host adı",
+  "max": "maks.",
+  "requestFailed": "Sorğu uğursuz oldu"
+}

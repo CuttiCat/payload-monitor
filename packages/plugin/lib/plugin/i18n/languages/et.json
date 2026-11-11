@@ -1,0 +1,20 @@
+{
+  "navLabel": "Monitor",
+  "live": "Reaalajas",
+  "paused": "Paus",
+  "refresh": "Värskenda",
+  "cpu": "CPU",
+  "memory": "Mälu",
+  "eventLoop": "Sündmuste tsükkel",
+  "system": "Süsteem",
+  "process": "Protsess",
+  "disks": "Kettad",
+  "cores_one": "{{count}} tuum",
+  "cores_other": "{{count}} tuuma",
+  "load": "Koormus",
+  "heap": "Heap",
+  "uptime": "Tööaeg",
+  "hostname": "Hostinimi",
+  "max": "maks.",
+  "requestFailed": "Päring ebaõnnestus"
+}

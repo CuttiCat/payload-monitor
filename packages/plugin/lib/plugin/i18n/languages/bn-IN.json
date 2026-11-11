@@ -1,0 +1,20 @@
+{
+  "navLabel": "মনিটর",
+  "live": "লাইভ",
+  "paused": "বিরতি",
+  "refresh": "রিফ্রেশ",
+  "cpu": "CPU",
+  "memory": "মেমোরি",
+  "eventLoop": "ইভেন্ট লুপ",
+  "system": "সিস্টেম",
+  "process": "প্রসেস",
+  "disks": "ডিস্ক",
+  "cores_one": "{{count}} কোর",
+  "cores_other": "{{count}} কোর",
+  "load": "লোড",
+  "heap": "হিপ",
+  "uptime": "আপটাইম",
+  "hostname": "হোস্টনেম",
+  "max": "সর্বোচ্চ",
+  "requestFailed": "অনুরোধ ব্যর্থ"
+}

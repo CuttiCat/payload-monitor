@@ -1,0 +1,19 @@
+{
+  "navLabel": "มอนิเตอร์",
+  "live": "สด",
+  "paused": "หยุดชั่วคราว",
+  "refresh": "รีเฟรช",
+  "cpu": "ซีพียู",
+  "memory": "หน่วยความจำ",
+  "eventLoop": "อีเวนต์ลูป",
+  "system": "ระบบ",
+  "process": "โพรเซส",
+  "disks": "ดิสก์",
+  "cores_other": "{{count}} คอร์",
+  "load": "โหลด",
+  "heap": "ฮีป",
+  "uptime": "เวลาทำงาน",
+  "hostname": "ชื่อโฮสต์",
+  "max": "สูงสุด",
+  "requestFailed": "คำขอล้มเหลว"
+}

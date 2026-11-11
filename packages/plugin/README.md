@@ -135,8 +135,12 @@ monitorPlugin({
 ### Languages
 
 Admin copy ships for every Payload language and follows the locale the user already picked. The
-sidebar, the page heading, and the widget share `navLabel`. Replace any string in
-`i18n.translations` under `cutticat.monitor`. Host strings win over the built-in table:
+sidebar, the page heading, and the widget share `navLabel`. Counts use the plural rules of the
+language: "1 ядро", "3 ядра", "8 ядер". A language Payload adds later shows the host fallback
+language, English by default, until it is translated here.
+
+Replace any string in `i18n.translations` under `cutticat.monitor`. Host strings win over the
+built-in copy:
 
 ```typescript
 i18n: {
@@ -148,21 +152,10 @@ i18n: {
 }
 ```
 
-Call it from admin code with `t('cutticat:monitor:navLabel')`, or
-`t(toTranslationKey("navLabel"))` if you import the helper.
-
-To type a host `t()` / `useTranslation` the way Payload documents
-[custom translations](https://payloadcms.com/docs/configuration/i18n), intersect our
-`TranslationsObject` with Payload's built-in table and take `NestedKeysStripped`:
-
-```typescript
-import type { NestedKeysStripped } from "@payloadcms/translations"
-import { enTranslations } from "@payloadcms/translations/languages/en"
-import type { TranslationsObject } from "@cutticat/payload-monitor"
-
-export type CustomTranslationsObject = TranslationsObject & typeof enTranslations
-export type CustomTranslationsKeys = NestedKeysStripped<CustomTranslationsObject>
-```
+The copy is built with [`@cutticat/payload-i18n`](https://www.npmjs.com/package/@cutticat/payload-i18n).
+In admin code, `monitorTranslations.t(i18n, "navLabel")` translates on the server and
+`useTranslation()` from `/hooks` on the client. Languages are JSON files the plugin loads on the
+server, only those the host supports; the admin downloads none of them.
 
 ### Components
 
@@ -190,8 +183,8 @@ From there:
 - Reuse `createHandler` if you only want to change how the route is mounted.
 - Read `endpointPath`, `viewPath`, `viewKey`, `widgetSlug` so a custom view still hits the
   registered route instead of inventing a parallel string.
-- Keep extra copy in the `cutticat.monitor` namespace with `toTranslationKey`, `namespace`,
-  `translations`, and `TranslationsObject` / `TranslationKeys` / `Languages`.
+- Translate in a custom view with `monitorTranslations.t(i18n, …)` on the server or
+  `useTranslation()` from `/hooks` on the client. Both take the monitor's message names.
 - Parse JSON with `SnapshotSchema` from `/schemas`, or compose the built-in `/components/client`
   cards in your own dashboard. Occupancy percent is `usagePercent` from `/utils`.
 - Poll from a custom `'use client'` view with `useSnapshots` / `useTranslation` from
@@ -242,16 +235,10 @@ domains.
 
 ### i18n (`.`)
 
-- `namespace` — `["cutticat", "monitor"]`
-- `translations` — built-in copy for every Payload `acceptedLanguages` code
-- `toTranslationKey("navLabel")` — `"cutticat:monitor:navLabel"`
-- `TranslationsObject` — one locale's `cutticat.monitor` tree (Payload
-  `DefaultTranslationsObject` / docs `CustomTranslationsObject`)
-- `TranslationKeys` — `NestedKeysStripped<TranslationsObject>` (`cutticat:monitor:navLabel`)
-- `Languages` — `Record<AcceptedLanguages, TranslationsObject>` (Payload `GenericLanguages`)
-- `Namespace` — path `["cutticat", "monitor"]`
-- `NamespaceTranslationsObject` — `{ navLabel, live, cpu, … }` at that path
-- `NamespaceTranslationKeys` — `navLabel` | `live` | …
+- `monitorTranslations` — the `@cutticat/payload-i18n` translations of the admin copy:
+  - `t(i18n, "navLabel")` — translate through a Payload `i18n`; `cores` needs `{ count }`
+  - `lazy("navLabel")` — `({ i18n }) => string` for admin options
+  - `languages`, `load` — language list and loader of the built-in copy
 
 ### Collectors (`/collectors`)
 
@@ -290,7 +277,8 @@ Application code should not import these by hand unless you are replacing a spec
   `defaultSnapshotsPollIntervalMs` (5s). Latest reading is `snapshots.at(-1)`
   (`value` is the snapshot)
 - `defaultSnapshotsPollIntervalMs` — default poll period (`5000`)
-- `useTranslation()` — Payload `useTranslation` with `t()` scoped to `cutticat.monitor`
+- `useTranslation()` — Payload `useTranslation` with `t` scoped to `cutticat.monitor` and
+  plural forms by the admin language
 
 ### Snapshot schemas (`/schemas`)
 
