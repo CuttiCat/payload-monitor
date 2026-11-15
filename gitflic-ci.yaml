@@ -112,12 +112,6 @@ publish:
         *) DIST_TAG=latest ;;
       esac
 
-      # npm 10 from the node:22 image gets 404 on PUT with our granular token,
-      # npm 11 publishes with the same token. pnpm publish calls npm from PATH.
-      npm install -g npm@11 --fetch-retries=5 \
-        || npm install -g npm@11 --fetch-retries=5 --registry "$NPM_MIRROR"
-      npm --version
-
       # Token goes to ~/.npmrc: the repo .npmrc stays untouched.
       npm config set "//registry.npmjs.org/:_authToken" "$NPM_TOKEN" --location=user
 

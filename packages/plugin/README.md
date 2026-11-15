@@ -24,6 +24,7 @@ Numbers only.
 - [Installation](#installation)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
+- [Migrating from 3.x](#migrating-from-3x)
 - [Extending](#extending)
 - [API](#api)
 - [Documentation](#documentation)
@@ -218,6 +219,57 @@ monitorPlugin({
   },
 })
 ```
+
+## Migrating from 3.x
+
+Most configs only need the dependency bump and a fresh `pnpm payload generate:importmap`. The
+import map keys are the same, so the command usually has nothing to write.
+
+What users see:
+
+- A user with no readable domain is locked out. In 3.x they still had the page, the nav link,
+  and the widget, all empty, and the endpoint answered `200 {}`. Now the endpoint answers 403,
+  the page is the admin 404, and the link and the widget are not rendered.
+- Only users of the `admin.user` collection can read the monitor. In 3.x any logged-in user
+  could `GET` the endpoint, including users of other auth collections such as site customers.
+- `admin.widget.defaultLayout` pins the widget only for users who may read it.
+
+Config:
+
+- `access` also takes one function or boolean for every domain. A 3.x map that repeated the same
+  check shrinks to one line:
+
+  ```typescript
+  // 3.x
+  access: {
+    cpu: isAdmin,
+    disks: isAdmin,
+    eventLoop: isAdmin,
+    host: isAdmin,
+    memory: isAdmin,
+    process: isAdmin,
+  },
+
+  // 4.x
+  access: isAdmin,
+  ```
+
+- Only `true` opens a domain. An access function that returns a Payload `Where` query now closes
+  it instead of opening it.
+
+Code that goes past `monitorPlugin()`:
+
+- The `access` option type is `PluginAccess` (`MetricAccess | MetricAccessMap`) instead of
+  `MetricAccessMap`.
+- `createHandler` answers 403 when no domain is readable.
+- The view, nav link, and widget are registered as `{ path, serverProps: { access } }` instead of
+  bare specifier strings, so a component swapped in through `components` receives `access`. Check
+  it with `getReadableDomains` (see [Access](#access)).
+- `defaultLayout` is always a function after the plugin runs, even when the host passed an array.
+- `ViewClient` and `Toolbar`: the `intervalPresents` prop is now `intervalPresets`. A poll interval
+  stored in `localStorage` that is not one of the presets falls back to the default.
+- New exports: `getReadableDomains`, `PluginAccess`, `ViewProps`, `NavLinkProps`, `WidgetProps`,
+  and `SnapshotDomain` / `snapshotDomains` on `/schemas`.
 
 ## Extending
 
