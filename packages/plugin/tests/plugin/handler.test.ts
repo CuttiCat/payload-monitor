@@ -42,7 +42,7 @@ test("GET /cutticat/monitor returns a snapshot for a logged-in user", async () =
 
 test("createHandler omits domains denied by access", async () => {
   const handler = createHandler({ access: { cpu: false, host: false } })
-  const req = { user: { id: "1", collection: "users" } } as unknown as PayloadRequest
+  const req = { payload, user: { id: "1", collection: "users" } } as unknown as PayloadRequest
   const response = await handler(req)
 
   assert.strictEqual(response.status, 200)
@@ -56,7 +56,7 @@ test("createHandler omits domains denied by access", async () => {
 
 test("createHandler omits domains denied by an access function", async () => {
   const handler = createHandler({ access: { memory: () => false, cpu: () => true } })
-  const req = { user: { id: "1", collection: "users" } } as unknown as PayloadRequest
+  const req = { payload, user: { id: "1", collection: "users" } } as unknown as PayloadRequest
   const response = await handler(req)
 
   assert.strictEqual(response.status, 200)

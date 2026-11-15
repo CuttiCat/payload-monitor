@@ -19,7 +19,9 @@ pnpm dev
 ```
 
 Open [http://localhost:3000/admin](http://localhost:3000/admin). Sign in with `dev@local.test` /
-`devdevdev`, then open **Monitor**. The playground loads every Payload admin language; switch
+`devdevdev` (admin), then open **Monitor**. `editor@local.test` / `devdevdev` is an editor: the
+playground closes the monitor with `access: isAdmin`, so the editor has no link, no widget, a 404
+on the page, and 403 from the endpoint. The playground loads every Payload admin language; switch
 locale in account settings to check plugin copy.
 
 The app loads the plugin from `packages/plugin/dist` (`workspace:*`). Rebuild the plugin after you

@@ -13,7 +13,7 @@ export type UseSnapshotsOptions = FullyUndefinable<{
   historyLimit: number
   /** Poll period in milliseconds. Defaults to {@link defaultSnapshotsPollIntervalMs}. */
   intervalMs: number
-  /** When `false`, polling stops after the in-flight request. */
+  /** When `false`, polling stops after the in-flight request. Defaults to `true`. */
   live: boolean
 }>
 
@@ -42,6 +42,7 @@ export const defaultSnapshotsPollIntervalMs = 5000
  *
  * @param apiPath - Relative admin API path, e.g. `/api/cutticat/monitor`.
  * @param options - {@link UseSnapshotsOptions}.
+ * @returns The sample ring buffer, the last error, and `reload`. See {@link UseSnapshotsResult}.
  */
 export function useSnapshots(
   apiPath: string,

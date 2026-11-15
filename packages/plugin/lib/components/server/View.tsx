@@ -1,23 +1,31 @@
 import { DefaultTemplate } from "@payloadcms/next/templates"
 import { Gutter, SetStepNav } from "@payloadcms/ui"
-import { redirect } from "next/navigation.js"
+import { notFound, redirect } from "next/navigation.js"
 import type { AdminViewServerProps } from "payload"
 import { formatAdminURL } from "payload/shared"
 import type { FC, ReactElement } from "react"
+import type { FullyUndefinable } from "@cutticat/types"
 import { ViewClient } from "@/components/client/ViewClient/index.js"
+import { getReadableDomains } from "@/plugin/access.js"
 import { endpointPath, viewKey, viewPath } from "@/plugin/constants.js"
 import { monitorTranslations } from "@/plugin/i18n/translations.js"
+import type { PluginAccess } from "@/plugin/types/access.js"
+
+/** Props of {@link View}: Payload view props and the plugin `access` option. */
+export type ViewProps = AdminViewServerProps & FullyUndefinable<{ access: PluginAccess }>
 
 /**
  * Admin view for live host metrics. Wraps {@link DefaultTemplate} so the
  * sidebar stays visible. Custom admin views skip Payload's root auth
- * redirect, so this view sends unauthenticated requests to login itself.
+ * redirect, so this view sends unauthenticated requests to login itself. A logged-in user with
+ * no readable domain gets the admin 404, as Payload does for a collection the user cannot read.
  */
-export const View: FC<AdminViewServerProps> = ({
+export const View: FC<ViewProps> = async ({
+  access,
   initPageResult,
   params,
   searchParams,
-}): ReactElement => {
+}): Promise<ReactElement> => {
   const { locale, permissions, req, visibleEntities } = initPageResult
 
   if (!permissions.canAccessAdmin) {
@@ -38,6 +46,8 @@ export const View: FC<AdminViewServerProps> = ({
 
     redirect(`${dest}?redirect=${encodeURIComponent(current)}`)
   }
+
+  if ((await getReadableDomains(access, req)).length === 0) notFound()
 
   const apiPath = formatAdminURL({
     apiRoute: req.payload.config.routes.api,

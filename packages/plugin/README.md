@@ -2,7 +2,7 @@
 
 Live memory, CPU, disk, and uptime in the [Payload CMS](https://payloadcms.com/) 3 admin. The
 Monitor page draws sparklines while you watch. The dashboard widget shows the latest numbers next
-to your collections. Logged-in users can `GET` the same snapshot. Each reading comes from the Node
+to your collections. Admin users can `GET` the same snapshot. Each reading comes from the Node
 process and is not stored.
 
 Sidebar, cards, and buttons follow the admin language. The built-in copy covers every language
@@ -36,14 +36,16 @@ Numbers only.
 
 - A sidebar page at `/admin/cutticat/monitor`
 - A dashboard widget you can pin on the home screen
-- `GET /api/cutticat/monitor` for logged-in users
+- `GET /api/cutticat/monitor` for admin users
+
+`access` decides who gets all three. A user with no readable domain sees none of them.
 
 The page, the nav link, and the widget follow the admin language. Switch the locale and the copy
 switches with it. See [Languages](#languages) to replace a string.
 
 Disks default to `[process.cwd()]`. Point them at the directory that holds uploads or the database
-files. Hide a domain from a role, or turn it off. When you want your own screen, swap the view, the
-nav link, or the widget and keep the same endpoint.
+files. Close the monitor to a role, hide one domain from it, or turn a domain off. When you want
+your own screen, swap the view, the nav link, or the widget and keep the same endpoint.
 
 The open page keeps the last 120 samples in memory and draws them with Recharts. The interval is
 1, 2, 5, 10, or 30 seconds (default 5) and is remembered in `localStorage`. The points are not. The
@@ -65,8 +67,8 @@ view. Importing `monitorPlugin` does not load RSC or `'use client'` modules.
 pnpm add @cutticat/payload-monitor
 ```
 
-Peers: `payload`, `@payloadcms/next`, `@payloadcms/translations`, `@payloadcms/ui`, `react`,
-`react-dom` (Payload 3.80–3.x).
+Peers: `payload`, `@payloadcms/next`, `@payloadcms/translations`, `@payloadcms/ui` (Payload
+3.80–3.x), `next` (15 or later), `react`, `react-dom`.
 
 ## Quick start
 
@@ -86,7 +88,7 @@ Then regenerate the admin import map:
 pnpm payload generate:importmap
 ```
 
-Open the admin. **Monitor** is in the sidebar, and the endpoint answers. Logged-in users see every
+Open the admin. **Monitor** is in the sidebar, and the endpoint answers. Admin users see every
 domain. Pin the widget on the home dashboard with `admin.widget.defaultLayout` (see below).
 
 ## Configuration
@@ -106,8 +108,23 @@ monitorPlugin({
 
 ### Access
 
-`access` gates snapshot domains per request. `false` turns a domain off; a function decides for
-this user. Omitted keys stay visible to every logged-in user:
+The monitor is for admin users only: users of the `admin.user` collection. Users of any other
+auth collection, such as site customers, get 403 from the endpoint whatever `access` says. By
+default every admin user sees every domain. `access` narrows that per request. It takes the
+same `({ req })` argument as Payload access, so a check that returns a boolean, like a typical
+`isAdmin`, fits as is. Only `true` opens: a `Where` query from a collection access function
+closes the monitor.
+
+Metrics for admins only:
+
+```typescript
+monitorPlugin({
+  access: ({ req }) => req.user?.role === "admin",
+})
+```
+
+Per domain, pass a map. `false` turns a domain off, a function decides for this user, and a
+missing key stays readable:
 
 ```typescript
 monitorPlugin({
@@ -118,10 +135,42 @@ monitorPlugin({
 })
 ```
 
+The endpoint returns only the domains this user may read. If none are left, the user gets:
+
+- `403` from `GET /api/cutticat/monitor`
+- no Monitor link in the sidebar
+- the admin 404 on `/admin/cutticat/monitor`, the same page Payload shows for a collection the
+  user cannot read
+- no widget on the dashboard, and no pinned widget in the default layout
+
+The check runs on every render, so a role change applies on the next page load. Two cases are
+outside the plugin's reach. Payload lists every widget under Add widget for everyone, so a user
+without access can still add the widget and get an empty cell. A dashboard layout the user has
+already saved wins over `defaultLayout`, so a pinned widget stays as an empty cell until they reset
+the layout.
+
+The view, nav link, and widget get `access` as a server prop and check it with
+`getReadableDomains`. A server component you swap in through `components` gets the prop too and
+can run the same check (a client component does not get it):
+
+```tsx
+import { getReadableDomains } from "@cutticat/payload-monitor"
+import type { ViewProps } from "@cutticat/payload-monitor/components/server"
+import { notFound } from "next/navigation"
+
+export async function CustomView({ access, initPageResult: { req } }: ViewProps) {
+  if ((await getReadableDomains(access, req)).length === 0) notFound()
+  // ...
+}
+```
+
+The endpoint answers 403 to such a user whether the component checks or not.
+
 ### Admin UI
 
 `admin.page` and `admin.widget` register the sidebar page and the dashboard widget (both default
-`true`). Pass `widget: { defaultLayout: true }` to pin the widget on the home dashboard.
+`true`). Pass `widget: { defaultLayout: true }` to pin the widget on the home dashboard of every
+user who passes `access`.
 
 ```typescript
 monitorPlugin({
@@ -218,11 +267,17 @@ domains.
 
 - `monitorPlugin(options?)` — endpoint, sidebar page, dashboard widget, i18n overlay
 - `PluginOptions` — `{ disks?, access?, admin?, components? }`
-- `MetricAccess` / `MetricAccessMap` — per-domain `true` / `false` / `(args) => boolean`
+- `PluginAccess` — `access` option: one `MetricAccess` for the whole monitor, or a
+  `MetricAccessMap`
+- `MetricAccess` — `true` / `false` / `({ req }) => boolean | Promise<boolean>`
+- `MetricAccessMap` — `MetricAccess` per snapshot domain; missing keys are readable
+- `getReadableDomains(access, req)` — snapshot domains this request may read, in schema order.
+  Empty without `req.user` or when `access` closes everything; the built-in surfaces hide then
 
 ### HTTP (`.`)
 
-- `createHandler(options?)` — GET handler used by the plugin (`401` without `req.user`)
+- `createHandler(options?)` — GET handler used by the plugin (`401` without `req.user`, `403`
+  when `access` leaves no readable domain)
 - `CreateHandlerOptions` — `{ disks?, access? }`
 
 ### Constants (`.`)
@@ -250,7 +305,9 @@ domains.
 
 ### Admin components (`/components/server`)
 
-- `View`, `NavLink`, `Widget` — Server Components for the Payload import map
+- `View`, `NavLink`, `Widget` — Server Components for the Payload import map. Each takes the
+  plugin `access` as a server prop and hides itself for a user with no readable domain
+- `ViewProps`, `NavLinkProps`, `WidgetProps` — Payload props plus `access`
 
 Application code should not import these by hand unless you are replacing a specifier in
 `components`. Default specifiers are
@@ -283,8 +340,12 @@ Application code should not import these by hand unless you are replacing a spec
 ### Snapshot schemas (`/schemas`)
 
 - `Snapshot`, `SnapshotSchema` — JSON body of `GET /api/cutticat/monitor`
+- `SnapshotDomain`, `snapshotDomains` — top-level snapshot keys (`cpu`, `disks`, …) as a type and
+  as a list in schema order
 - Per-domain `*Schema` / inferred types (`CpuSnapshot`, `DiskSnapshot`, …)
 - `Usage` / `BytesUsage` — occupied and total capacity (`total`, `used`)
+- `createUsageSchema(unitSchema?)` — the factory behind both: `{ total, used }` with one number
+  schema for both fields (non-negative by default)
 
 ### Utils (`/utils`)
 

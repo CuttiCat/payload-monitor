@@ -28,6 +28,7 @@ import "./index.css"
 
 /** Props for {@link WidgetClient}. */
 export type WidgetClientProps = {
+  /** Relative admin API path of the monitor endpoint, e.g. `/api/cutticat/monitor`. */
   apiPath: string
 } & FullyUndefinable<{
   /** Extra class names for the root element. */

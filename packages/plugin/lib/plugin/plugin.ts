@@ -2,6 +2,7 @@ import type { Plugin } from "payload"
 import type { DeepReadonly } from "@cutticat/types"
 import { monitorTranslations } from "./i18n/translations.js"
 import type { PluginOptions } from "./types/options.js"
+import { getReadableDomains } from "./access.js"
 import { endpointPath, slug, viewKey, viewPath, widgetSlug } from "./constants.js"
 import { createHandler } from "./handler.js"
 
@@ -11,13 +12,14 @@ const serverComponent = `${slug}/components/server`
  * Payload plugin that adds a live metrics page to the admin panel.
  *
  * Registers `GET /api/cutticat/monitor` (auth required), a view at
- * `/admin/cutticat/monitor`, a nav link, and a dashboard widget.
+ * `/admin/cutticat/monitor`, a nav link, and a dashboard widget. `access` gates all four per
+ * request: the admin components receive it as the `access` server prop.
  *
  * @param options - Disk paths, access, admin surfaces, and component specifiers.
  * @returns A Payload plugin function.
  */
 export function monitorPlugin({
-  access = {},
+  access,
   admin: { page = true, widget = true } = {},
   components: {
     navLink: navLinkComponent = `${serverComponent}#NavLink`,
@@ -26,6 +28,7 @@ export function monitorPlugin({
   } = {},
   disks = [process.cwd()],
 }: DeepReadonly<PluginOptions> = {}): Plugin {
+  const serverProps = { access }
   const plugin: Plugin = async config => {
     // I18n
 
@@ -53,14 +56,14 @@ export function monitorPlugin({
       config.admin.components.views = {
         ...config.admin.components.views,
         [viewKey]: {
-          Component: viewComponent,
+          Component: { path: viewComponent, serverProps },
           path: viewPath,
         },
       }
 
       config.admin.components.afterNavLinks = [
         ...(config.admin.components.afterNavLinks ?? []),
-        navLinkComponent,
+        { path: navLinkComponent, serverProps },
       ]
     }
 
@@ -75,7 +78,7 @@ export function monitorPlugin({
 
           {
             slug: widgetSlug,
-            Component: widgetComponent,
+            Component: { path: widgetComponent, serverProps },
             minWidth: "medium",
             maxWidth: "full",
             label: monitorTranslations.lazy("navLabel"),
@@ -87,16 +90,14 @@ export function monitorPlugin({
         const extra = { widgetSlug, width: "full" as const }
         const existing = config.admin.dashboard.defaultLayout
 
-        if (typeof existing === "function") {
-          config.admin.dashboard.defaultLayout = async args => {
-            const layout = await existing(args)
-            return [...layout, extra]
-          }
-        } else {
-          config.admin.dashboard.defaultLayout = [
-            ...(existing ?? [{ widgetSlug: "collections", width: "full" }]),
-            extra,
-          ]
+        config.admin.dashboard.defaultLayout = async args => {
+          const layout =
+            typeof existing === "function"
+              ? await existing(args)
+              : (existing ?? [{ widgetSlug: "collections", width: "full" }])
+          const readable = await getReadableDomains(access, args.req)
+
+          return readable.length === 0 ? layout : [...layout, extra]
         }
       }
     }

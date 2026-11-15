@@ -24,3 +24,11 @@ export const SnapshotSchema = z
 
 /** Type inferred from {@link SnapshotSchema}. */
 export type Snapshot = z.infer<typeof SnapshotSchema>
+
+/** Top-level {@link Snapshot} key: one block of metrics such as `cpu` or `disks`. */
+export type SnapshotDomain = keyof Snapshot & string
+
+/** Every {@link SnapshotDomain}, in schema order. */
+export const snapshotDomains: readonly SnapshotDomain[] = Object.keys(
+  SnapshotSchema.shape
+) as SnapshotDomain[]

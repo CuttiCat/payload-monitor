@@ -27,7 +27,7 @@ Node and RSC graphs.
 - `packages/plugin/`
   - `lib/` — library source
     - `index.ts` — `@cutticat/payload-monitor` (plugin)
-    - `plugin/` — `monitorPlugin`, HTTP handler, route constants, i18n, options
+    - `plugin/` — `monitorPlugin`, HTTP handler, access check, route constants, i18n, options
       - `i18n/` — `@cutticat/payload-i18n` copy
         - `translations.ts` — `monitorTranslations`: namespace, language list, loader
         - `languages/` — one JSON file per Payload language; `plugin.ts` loads them on the server
@@ -63,13 +63,15 @@ Node and RSC graphs.
 
 ## Library
 
-- **`.`** — `monitorPlugin` and the rest of `plugin/`: options, access types, handler, route
+- **`.`** — `monitorPlugin` and the rest of `plugin/`: options, access types and
+  `getReadableDomains` (the one check the handler, `defaultLayout`, and the server components
+  share), handler, route
   constants, i18n. Default import-map specifiers in `plugin.ts` are string literals; this entry
   does not import `components/`
 - **`/collectors`** — `collectSnapshot`, per-domain `collect*`, collector options /
   `exclude`
-- **`/schemas`** — snapshot Zod schemas and inferred types. Top-level keys
-  are optional domains (omitted when that block is not collected):
+- **`/schemas`** — snapshot Zod schemas and inferred types. Top-level keys (`SnapshotDomain`,
+  listed in `snapshotDomains`) are optional domains (omitted when that block is not collected):
   - `memory` — host RAM
   - `process` — this Node process RSS, heap, and uptime
   - `cpu` — cores, busy percent, load averages
@@ -99,12 +101,16 @@ Node and RSC graphs.
   `className`. Each component lives in a folder with `index.tsx` and, when it
   has layout of its own, `index.css`. Typography (`hero`, `hint`; hint is one line with
   ellipsis) is in `shared.css`. Classes are `cutticat-monitor-*` inside `@layer payload-default`.
-- **`/components/server`** — `View`, `NavLink`, `Widget` for the import map.
+- **`/components/server`** — `View`, `NavLink`, `Widget` for the import map. Each gets the plugin
+  `access` as a server prop and hides itself when `getReadableDomains` is empty (`notFound()` for the
+  view, `null` for the link and the widget). Payload passes no `req` to nav components, so
+  `NavLink` builds one with `createLocalReq` from `headers()`, host, locale, admin i18n, and
+  `user`, like Payload's `initReq`.
   Application code should not import these by hand unless replacing a specifier in `components`
 - **Options** — `CollectSnapshotOptions` (`disks?: string[]`,
   `exclude?: CollectSnapshotExclude[]`) for `collectSnapshot`. `PluginOptions` is
-  separate: `disks`, `access`, `admin.page` / `admin.widget`, and `components` (`view`, `navLink`,
-  `widget`)
+  separate: `disks`, `access` (one gate or a per-domain map), `admin.page` / `admin.widget`, and
+  `components` (`view`, `navLink`, `widget`)
 
 There is no `@cutticat/payload-monitor/components` barrel. Client and server components are
 separate subpaths so a Node import of the plugin cannot evaluate RSC or `'use client'` modules.

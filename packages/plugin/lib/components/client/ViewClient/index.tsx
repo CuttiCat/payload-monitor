@@ -13,6 +13,7 @@ import {
   SystemCard,
 } from "@/components/client/cards/index.js"
 import { Toolbar } from "@/components/client/chrome/index.js"
+import { pollIntervalSelectorDefaultPresetsMs } from "@/components/client/selectors/index.js"
 import { defaultSnapshotsPollIntervalMs, useSnapshots, useTranslation } from "@/hooks/index.js"
 import { narrowSnapshotSamples } from "@/utils/index.js"
 import { readStoredPollInterval, writeStoredPollInterval } from "./storage.js"
@@ -22,12 +23,16 @@ import "./index.css"
 
 /** Props for {@link ViewClient}. */
 export type ViewClientProps = {
+  /** Relative admin API path of the monitor endpoint, e.g. `/api/cutticat/monitor`. */
   apiPath: string
 } & FullyUndefinable<{
-  /** Samples kept in the page ring buffer. */
+  /** Samples kept in the page ring buffer. Defaults to {@link defaultViewClientHistoryLimit}. */
   historyLimit: number
-  /** Interval presets, in milliseconds. */
-  intervalPresents: readonly number[]
+  /**
+   * Interval presets, in milliseconds. Defaults to {@link pollIntervalSelectorDefaultPresetsMs}.
+   * A stored interval outside the presets falls back to the default interval.
+   */
+  intervalPresets: readonly number[]
   /** Extra class names for the root element. */
   className: string
 }>
@@ -47,7 +52,7 @@ const baseClass = "cutticat-monitor-view"
 export const ViewClient: FC<ViewClientProps> = ({
   apiPath,
   className,
-  intervalPresents,
+  intervalPresets = pollIntervalSelectorDefaultPresetsMs,
   historyLimit = defaultViewClientHistoryLimit,
 }) => {
   const { t } = useTranslation()
@@ -62,8 +67,8 @@ export const ViewClient: FC<ViewClientProps> = ({
   // Effects
 
   useEffect(() => {
-    setIntervalMs(readStoredPollInterval())
-  }, [])
+    setIntervalMs(readStoredPollInterval(intervalPresets))
+  }, [intervalPresets])
 
   // Handlers
 
@@ -93,7 +98,7 @@ export const ViewClient: FC<ViewClientProps> = ({
         onIntervalChange={handleIntervalChange}
         onLiveChange={setLive}
         onRefresh={handleRefresh}
-        intervalPresents={intervalPresents}
+        intervalPresets={intervalPresets}
       />
 
       {error && <Banner type="error">{error}</Banner>}

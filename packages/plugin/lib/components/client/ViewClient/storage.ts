@@ -8,16 +8,19 @@ const pollIntervalStorageKey = "@cutticat/payload-monitor:pollIntervalMs"
 // Functions
 
 /**
- * Reads the stored poll interval, or {@link defaultSnapshotsPollIntervalMs} when missing or unusable.
+ * Reads the stored poll interval, or {@link defaultSnapshotsPollIntervalMs} when it is missing or
+ * not one of `presets`. Only presets are ever written, so anything else is a hand-edited value
+ * such as `0` that would poll in a tight loop.
  *
+ * @param presets - Intervals the toolbar offers, in milliseconds.
  * @returns Stored interval in milliseconds.
  */
-export function readStoredPollInterval(): number {
+export function readStoredPollInterval(presets: readonly number[]): number {
   try {
     const raw = window.localStorage.getItem(pollIntervalStorageKey)
     if (raw == null) return defaultSnapshotsPollIntervalMs
     const parsed = Number(raw)
-    return Number.isFinite(parsed) ? parsed : defaultSnapshotsPollIntervalMs
+    return presets.includes(parsed) ? parsed : defaultSnapshotsPollIntervalMs
   } catch {
     return defaultSnapshotsPollIntervalMs
   }

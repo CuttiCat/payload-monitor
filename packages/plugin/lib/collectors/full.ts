@@ -1,5 +1,5 @@
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import type { Snapshot } from "@/schemas/Snapshot.js"
+import type { Snapshot, SnapshotDomain } from "@/schemas/Snapshot.js"
 import { collectCpu } from "./cpu.js"
 import { collectDisks } from "./disks.js"
 import { collectEventLoop } from "./event-loop.js"
@@ -13,7 +13,7 @@ import { collectProcess } from "./process.js"
  * Known domains autocomplete. `(string & {})` also accepts any string, so
  * custom keys can be listed before they exist on the snapshot type.
  */
-export type CollectSnapshotExclude = (keyof Snapshot & string) | (string & {})
+export type CollectSnapshotExclude = SnapshotDomain | (string & {})
 
 /** Options for {@link collectSnapshot}. */
 export type CollectSnapshotOptions = FullyUndefinable<{

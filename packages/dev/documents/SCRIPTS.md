@@ -27,16 +27,16 @@ pnpm run dev
 **Description**: Starts Next.js on port 3000  
 **Command**: `next dev --port 3000`
 
-Open [http://localhost:3000/admin](http://localhost:3000/admin). First boot creates a user:
+Open [http://localhost:3000/admin](http://localhost:3000/admin). Every boot makes sure two users exist:
 
-- email: `dev@local.test`
-- password: `devdevdev`
+- `dev@local.test` / `devdevdev` — admin, sees the monitor
+- `editor@local.test` / `devdevdev` — editor, the monitor is closed to them
 
 Then open **Monitor** in the sidebar (`/admin/cutticat/monitor`). Switch admin language in
 account settings — the playground registers every Payload language pack.
 
 SQLite lives in `data/` (gitignored except `.gitkeep`). Delete that folder to reset the database
-and recreate the user.
+and recreate the users.
 
 Rebuild the plugin after source changes if Next is already running.
 

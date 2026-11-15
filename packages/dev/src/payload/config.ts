@@ -7,10 +7,11 @@ import { monitor } from "./plugins/index"
 
 // Constants
 
-const devUser = {
-  email: "dev@local.test",
-  password: "devdevdev",
-} as const
+/** Seeded on boot: an admin who sees the monitor and an editor who does not. */
+const devUsers = [
+  { email: "dev@local.test", password: "devdevdev", role: "admin" },
+  { email: "editor@local.test", password: "devdevdev", role: "editor" },
+] as const
 
 const secret = "payload-monitor-dev-secret-value"
 
@@ -40,13 +41,15 @@ export default buildConfig({
   collections: [Users],
   plugins: [monitor],
   onInit: async payload => {
-    const existing = await payload.find({ collection: "users", limit: 1 })
+    for (const { email, password, role } of devUsers) {
+      const where = { email: { equals: email } }
+      const existing = await payload.find({ collection: "users", where, limit: 1 })
 
-    if (existing.totalDocs > 0) return
-
-    await payload.create({
-      collection: "users",
-      data: devUser,
-    })
+      if (existing.totalDocs === 0) {
+        await payload.create({ collection: "users", data: { email, password, role } })
+      } else {
+        await payload.update({ collection: "users", where, data: { role } })
+      }
+    }
   },
 })

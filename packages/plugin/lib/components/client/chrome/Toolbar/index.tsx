@@ -22,8 +22,8 @@ export type ToolbarProps = {
 } & FullyUndefinable<{
   /** Extra class names for the root element. */
   className: string
-  /** Interval pills, in milliseconds. */
-  intervalPresents: readonly number[]
+  /** Interval pills, in milliseconds. Defaults to the {@link PollIntervalSelector} presets. */
+  intervalPresets: readonly number[]
 }>
 
 // Constants
@@ -40,13 +40,13 @@ export const Toolbar: FC<ToolbarProps> = ({
   onIntervalChange,
   onLiveChange,
   onRefresh,
-  intervalPresents,
+  intervalPresets,
 }) => (
   <div className={clsx(baseClass, className)}>
     <PollIntervalSelector
       intervalMs={intervalMs}
       onIntervalChange={onIntervalChange}
-      presets={intervalPresents}
+      presets={intervalPresets}
     />
     <div className={`${baseClass}__group`}>
       <LiveButton live={live} onLiveChange={onLiveChange} />
