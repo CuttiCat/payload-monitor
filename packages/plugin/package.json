@@ -32,7 +32,7 @@
   },
   "scripts": {
     "prepack": "cp ../../LICENSE.txt LICENSE.txt && md-url-map pack",
-    "postpack": "git checkout -- README.md",
+    "postpack": "md-url-map restore",
     "build": "tsc -p ./tsconfig.build.json && tsdown --concurrency 1",
     "typecheck": "tsc",
     "generate:fixture-payload-types": "cd tests/fixtures/payload && PAYLOAD_CONFIG_PATH=config.ts payload generate:types",
@@ -53,7 +53,7 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@cutticat/md-url-map": "^2.0.1",
+    "@cutticat/md-url-map": "^2.1.0",
     "@payloadcms/db-sqlite": "3.88.0",
     "@payloadcms/next": "3.88.0",
     "@payloadcms/translations": "3.88.0",

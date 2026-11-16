@@ -44,9 +44,12 @@ tarball includes it (`files` is only `dist/**`; npm still packs `LICENSE.txt` ne
 
 **Command**: `cp ../../LICENSE.txt LICENSE.txt && md-url-map pack`
 
-`postpack` restores `README.md` (`git checkout -- README.md`). Relative README
-links become GitFlic blob URLs. Inline images become raw file URLs, so npm can
-show them.
+Relative README links become GitFlic blob URLs. Inline images become raw file
+URLs, so npm can show them. `md-url-map pack` keeps the original next to it as
+`.README.md.orig`, and `postpack` (`md-url-map restore`) moves it back, so
+uncommitted README edits survive packing. `pnpm pack --dry-run` runs `prepack`
+but not `postpack`: run `pnpm exec md-url-map restore` afterwards (the next
+`pack` refuses until you do).
 
 ### `typecheck`
 
