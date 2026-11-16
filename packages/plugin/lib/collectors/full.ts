@@ -1,11 +1,11 @@
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import type { Snapshot, SnapshotDomain } from "@/schemas/Snapshot.js"
-import { collectCpu } from "./cpu.js"
-import { collectDisks } from "./disks.js"
-import { collectEventLoop } from "./event-loop.js"
-import { collectHost } from "./host.js"
-import { collectMemory } from "./memory.js"
-import { collectProcess } from "./process.js"
+import type { Snapshot, SnapshotDomain } from "#/schemas/Snapshot.ts"
+import { collectCpu } from "./cpu.ts"
+import { collectDisks } from "./disks.ts"
+import { collectEventLoop } from "./event-loop.ts"
+import { collectHost } from "./host.ts"
+import { collectMemory } from "./memory.ts"
+import { collectProcess } from "./process.ts"
 
 /**
  * Snapshot keys that {@link collectSnapshot} may skip.

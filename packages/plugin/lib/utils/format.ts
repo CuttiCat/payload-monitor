@@ -1,5 +1,5 @@
 import bytes from "bytes"
-import type { LoadSnapshot } from "@/schemas/LoadSnapshot.js"
+import type { LoadSnapshot } from "#/schemas/LoadSnapshot.ts"
 
 /** Placeholder shown when a formatted value is missing. */
 export const emptyString = "—"

@@ -3,7 +3,7 @@ import { clsx } from "clsx"
 import { Activity, Pause } from "lucide-react"
 import { Button } from "@payloadcms/ui"
 import type { FullyUndefinable } from "@cutticat/types"
-import { useTranslation } from "@/hooks/index.js"
+import { useTranslation } from "#/hooks/index.ts"
 
 // Types
 

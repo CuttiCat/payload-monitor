@@ -1,6 +1,6 @@
 import os from "node:os"
-import type { CpuSnapshot } from "@/schemas/CpuSnapshot.js"
-import type { LoadSnapshot } from "@/schemas/LoadSnapshot.js"
+import type { CpuSnapshot } from "#/schemas/CpuSnapshot.ts"
+import type { LoadSnapshot } from "#/schemas/LoadSnapshot.ts"
 
 type CpuTimes = { idle: number; total: number }
 

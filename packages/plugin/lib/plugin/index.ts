@@ -1,7 +1,7 @@
-export * from "./i18n/index.js"
-export * from "./types/index.js"
+export * from "./i18n/index.ts"
+export * from "./types/index.ts"
 
-export * from "./access.js"
-export * from "./constants.js"
-export * from "./handler.js"
-export * from "./plugin.js"
+export * from "./access.ts"
+export * from "./constants.ts"
+export * from "./handler.ts"
+export * from "./plugin.ts"

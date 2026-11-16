@@ -1,5 +1,5 @@
 import { statfs } from "node:fs/promises"
-import type { DiskSnapshot } from "@/schemas/DiskSnapshot.js"
+import type { DiskSnapshot } from "#/schemas/DiskSnapshot.ts"
 
 /**
  * Measures every configured path. A failed `statfs` keeps other paths intact.

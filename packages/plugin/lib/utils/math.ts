@@ -1,4 +1,4 @@
-import type { Usage } from "@/schemas/usage/Usage.js"
+import type { Usage } from "#/schemas/usage/Usage.ts"
 
 /**
  * Occupancy percent: `used / total * 100`, or `0` when `total` is `0`.

@@ -2,7 +2,7 @@ import { useCallback, type FC, type ReactNode } from "react"
 import { Area, CartesianGrid, ComposedChart, Line, Tooltip, XAxis, YAxis } from "recharts"
 import { ms } from "@cutticat/ms"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import { emptyString, formatPercent, type Sample } from "@/utils/index.js"
+import { emptyString, formatPercent, type Sample } from "#/utils/index.ts"
 import "./index.css"
 
 // Types

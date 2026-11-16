@@ -1,5 +1,5 @@
 import os from "node:os"
-import type { BytesUsage } from "@/schemas/usage/BytesUsage.js"
+import type { BytesUsage } from "#/schemas/usage/BytesUsage.ts"
 
 /**
  * Host RAM, in bytes.

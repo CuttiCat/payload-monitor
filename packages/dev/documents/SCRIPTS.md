@@ -47,7 +47,7 @@ pnpm run clean
 ```
 
 **Description**: Removes the Next cache  
-**Command**: `rimraf ./.next`
+**Command**: `rm -rf ./.next`
 
 ### `typecheck`
 
@@ -57,8 +57,9 @@ pnpm run typecheck
 
 **Description**: Type-checks the Next app without emitting files  
 **Command**: `tsc --noEmit`  
-Needs a built plugin (`packages/plugin/dist`). `next-env.d.ts` is excluded so this works without
-`.next`.
+The playground stays on TypeScript 6: Next.js reads `tsconfig.json` through the TypeScript JS API
+(`readConfigFile`, `parseJsonConfigFileContent`), which TypeScript 7.0 does not ship. Needs a
+built plugin (`packages/plugin/dist`). `next-env.d.ts` is excluded so this works without `.next`.
 
 ## Payload CLI
 

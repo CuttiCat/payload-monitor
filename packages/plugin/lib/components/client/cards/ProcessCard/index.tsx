@@ -3,18 +3,18 @@ import { clsx } from "clsx"
 import { Box } from "lucide-react"
 import { ms } from "@cutticat/ms"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import { Sparkline } from "@/components/client/primitives/index.js"
-import "@/components/client/shared.css"
-import { useTranslation } from "@/hooks/index.js"
-import type { ProcessSnapshot } from "@/schemas/index.js"
+import { Sparkline } from "#/components/client/primitives/index.ts"
+import "#/components/client/shared.css"
+import { useTranslation } from "#/hooks/index.ts"
+import type { ProcessSnapshot } from "#/schemas/index.ts"
 import {
   formatBytes,
   formatPercent,
   samplesToPoints,
   usagePercent,
   type Sample,
-} from "@/utils/index.js"
-import { Card } from "../Card/index.js"
+} from "#/utils/index.ts"
+import { Card } from "../Card/index.tsx"
 
 // Types
 

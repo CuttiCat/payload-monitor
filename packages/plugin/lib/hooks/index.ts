@@ -1,4 +1,4 @@
 "use client"
 
-export * from "./use-snapshots.js"
-export * from "./use-translation.js"
+export * from "./use-snapshots.ts"
+export * from "./use-translation.ts"

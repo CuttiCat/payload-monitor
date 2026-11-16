@@ -2,9 +2,9 @@ import type { FC } from "react"
 import { clsx } from "clsx"
 import { Banner } from "@payloadcms/ui"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import { Path, UsageBar } from "@/components/client/primitives/index.js"
-import type { DiskSnapshot } from "@/schemas/index.js"
-import { formatBytes, formatPercent, usagePercent } from "@/utils/index.js"
+import { Path, UsageBar } from "#/components/client/primitives/index.ts"
+import type { DiskSnapshot } from "#/schemas/index.ts"
+import { formatBytes, formatPercent, usagePercent } from "#/utils/index.ts"
 import "./index.css"
 
 // Types

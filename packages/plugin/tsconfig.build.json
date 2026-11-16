@@ -1,10 +1,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "composite": true,
-    "emitDeclarationOnly": true,
-    "outDir": "./.tsbuild/build",
-    "tsBuildInfoFile": "./.tsbuild/build.tsbuildinfo"
+    // Off: the snapshot exports are zod schemas whose inferred types would have to be spelled out
+    // by hand; tsdown emits .d.ts with the TypeScript compiler instead of oxc
+    "isolatedDeclarations": false
   },
   "include": ["./lib/**/*", "./lib/**/*.json"]
 }

@@ -36,7 +36,6 @@ Package layout lives next to the code:
   - `.markdownlint.json`
   - `.editorconfig`
   - `.gitignore`
-  - `.cursorignore`
   - `.gitattributes`
   - `.vscode/`
     - `settings.json`
@@ -51,4 +50,8 @@ Package layout lives next to the code:
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
 - **gitflic-ci.yaml** — lint → test/build → publish `@cutticat/payload-monitor` on git tag
-- **pnpm-workspace.yaml** — `packages/*`
+- **pnpm-workspace.yaml** — `packages/*` and dependency permissions: the install scripts of
+  `esbuild` and `sharp` and the tsdown agent skills are denied. esbuild comes in through Payload
+  (`tsx`), tsdown and drizzle-kit, sharp through Next.js; both ship prebuilt binaries as optional
+  dependencies, and their scripts only check or rebuild those
+- **biome.json** — Markdown formatter off, markdownlint owns `.md`

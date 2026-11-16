@@ -1,10 +1,10 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import type { Endpoint, PayloadRequest } from "payload"
-import { endpointPath } from "@/plugin/constants.js"
-import { createHandler } from "@/plugin/handler.js"
-import { SnapshotSchema } from "@/schemas/index.js"
-import { payload } from "../fixtures/payload/index.js"
+import { endpointPath } from "#/plugin/constants.ts"
+import { createHandler } from "#/plugin/handler.ts"
+import { SnapshotSchema } from "#/schemas/index.ts"
+import { payload } from "../fixtures/payload/index.ts"
 
 // Tests
 

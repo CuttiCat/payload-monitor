@@ -1,5 +1,5 @@
 import type { z } from "zod"
-import { createUsageSchema } from "./factory.js"
+import { createUsageSchema } from "./factory.ts"
 
 /**
  * Occupied and total capacity in a unitless count (inode tables, and so on).

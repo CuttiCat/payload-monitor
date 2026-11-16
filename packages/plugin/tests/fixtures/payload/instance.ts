@@ -1,7 +1,7 @@
 import { mkdir, rm } from "node:fs/promises"
 import { getPayload, type Payload } from "payload"
-import config from "./config.js"
-import { fixtureDataDir } from "./paths.js"
+import config from "./config.ts"
+import { fixtureDataDir } from "./paths.ts"
 
 /** Shared Payload instance for plugin HTTP tests. */
 export const payload = await bootFixturePayload()

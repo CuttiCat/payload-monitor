@@ -1,3 +1,3 @@
-export * from "./NavLink.js"
-export * from "./View.js"
-export * from "./Widget.js"
+export * from "./NavLink.tsx"
+export * from "./View.tsx"
+export * from "./Widget.tsx"

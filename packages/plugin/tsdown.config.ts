@@ -2,9 +2,7 @@ import { dynamicImportVarsPlugin, importGlobPlugin } from "rolldown/experimental
 import { defineConfig } from "tsdown"
 
 const shared = {
-  format: "esm",
   dts: true,
-  clean: true,
   tsconfig: "./tsconfig.build.json",
   unbundle: true,
   css: {

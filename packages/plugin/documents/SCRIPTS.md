@@ -23,18 +23,14 @@ pnpm run build
 ```
 
 **Description**: Type-checks TypeScript and builds the library via tsdown  
-**Command**: `tsc --noEmit -p ./tsconfig.build.json && tsdown`  
+**Command**: `tsc -p ./tsconfig.build.json && tsdown --concurrency 1`  
 **Output**: Unbundled ESM in `dist/plugin/`, `dist/schemas/`, `dist/utils/`, `dist/collectors/`,
-`dist/hooks/`, `dist/components/client/`, and `dist/components/server/`
-
-### `clean`
-
-```bash
-pnpm run clean
-```
-
-**Description**: Removes `dist/`, `.tsbuild/`, and the packed `LICENSE.txt`  
-**Command**: `rimraf ./dist ./.tsbuild ./LICENSE.txt`
+`dist/hooks/`, `dist/components/client/`, and `dist/components/server/`. tsdown clears the output
+before each build, so there is no separate `clean` script.  
+**Types**: `isolatedDeclarations` is off in `tsconfig.build.json`: the snapshot schemas are zod
+schemas whose inferred types would have to be written out by hand. tsdown emits `.d.ts` through
+the TypeScript 7.0 `tsgo` generator and warns that the generator is deprecated; the warning goes
+away with TypeScript 7.1.
 
 ### `prepack`
 
@@ -58,8 +54,11 @@ show them.
 pnpm run typecheck
 ```
 
-**Description**: Type-checks `lib/` and `tests/` as two TypeScript programs  
-**Command**: `tsc -b` (project references in `tsconfig.json`; declarations go to `.tsbuild/`)
+**Description**: Type-checks `lib/` and `tests/`  
+**Command**: `tsc`  
+`tsconfig.json` leaves out the generated `tests/fixtures/payload/types.ts`: its `GeneratedTypes`
+augmentation would narrow Payload types (widget slugs, collections) for `lib/` too, and the
+library must compile against the generic ones.
 
 ### `generate:fixture-payload-types`
 
@@ -77,16 +76,21 @@ Commit the result with config changes.
 
 ## Testing
 
+Tests run on Node.js directly: native type stripping executes `.ts` files without a loader. Tests
+import the code under test through the `#/*` subpath import (`#/plugin/plugin.ts`), which
+`package.json` maps to `./lib/*`; `lib/` imports itself the same way. No test imports a `.tsx`
+component: type stripping does not handle JSX, and the components have no tests.
+
 ### `test`
 
 ```bash
 pnpm run test
 ```
 
-**Description**: Runs tests.
+**Description**: Type-checks `lib/` and `tests/` (`tsc`), then runs the tests.
 
 ```bash
-tsx --tsconfig tsconfig.test.json --test --test-concurrency=1 --test-force-exit "./tests/**/*.test.ts"
+tsc && node --test --test-concurrency=1 --test-force-exit "./tests/**/*.test.ts"
 ```
 
 `--test-force-exit` is required because the Payload fixture keeps SQLite handles open after the last
@@ -104,7 +108,7 @@ pnpm run test:watch
 **Description**: Runs tests in watch mode.
 
 ```bash
-tsx --tsconfig tsconfig.test.json --test --test-concurrency=1 --watch "./tests/**/*.test.ts"
+node --test --test-concurrency=1 --watch "./tests/**/*.test.ts"
 ```
 
 ### `test:coverage`
@@ -116,5 +120,5 @@ pnpm run test:coverage
 **Description**: Runs tests with a coverage report.
 
 ```bash
-tsx --tsconfig tsconfig.test.json --test --test-concurrency=1 --test-force-exit --experimental-test-coverage "./tests/**/*.test.ts"
+node --test --test-concurrency=1 --test-force-exit --experimental-test-coverage "./tests/**/*.test.ts"
 ```

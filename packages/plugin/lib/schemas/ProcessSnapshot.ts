@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { DataSizeSchema, DurationSchema } from "@cutticat/zod-extras"
-import { BytesUsageSchema } from "./usage/BytesUsage.js"
+import { BytesUsageSchema } from "./usage/BytesUsage.ts"
 
 /**
  * Memory and uptime of this Node process.

@@ -23,12 +23,13 @@ Package-specific commands (`dev`, `generate:importmap`, …): `cd` into the pack
 
 ## Requirements
 
-- **Node.js**: >= 22.18.0
-- **pnpm**: >= 10.17.0
+- **Node.js**: >= 24.14.0
+- **pnpm**: >= 12.21.0
 
 ## Linting and formatting
 
-Uses [Biome](https://biomejs.dev/) at the git root.
+Uses [Biome](https://biomejs.dev/) at the git root. Biome's Markdown formatter is off:
+markdownlint (`.markdownlint.json`) owns Markdown.
 
 ### `lint`
 
@@ -107,7 +108,8 @@ Runs `build` in every package that defines it (the plugin).
 pnpm run clean
 ```
 
-Runs `clean` in the plugin (`dist`) and the playground (`.next`) in parallel.
+Runs `clean` in the playground (`.next`). The plugin has none: tsdown clears `dist/` on each
+build.
 
 ### `typecheck`
 
@@ -115,8 +117,8 @@ Runs `clean` in the plugin (`dist`) and the playground (`.next`) in parallel.
 pnpm run typecheck
 ```
 
-Runs `typecheck` in the plugin and the playground in parallel. The playground still needs a
-built plugin (`packages/plugin/dist`); plugin `tsc -b` writes `.tsbuild/`, not `dist/`.
+Runs `typecheck` in the plugin (TypeScript 7) and the playground (TypeScript 6) in parallel. The
+playground still needs a built plugin (`packages/plugin/dist`).
 
 ### `test`
 

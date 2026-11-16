@@ -1,6 +1,6 @@
 import type { z } from "zod"
 import { DataSizeSchema } from "@cutticat/zod-extras"
-import { createUsageSchema } from "./factory.js"
+import { createUsageSchema } from "./factory.ts"
 
 /**
  * Occupied and total capacity in bytes.

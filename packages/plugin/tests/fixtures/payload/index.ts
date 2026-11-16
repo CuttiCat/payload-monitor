@@ -1,3 +1,3 @@
-export { default as config } from "./config.js"
-export * from "./instance.js"
-export * from "./paths.js"
+export { default as config } from "./config.ts"
+export * from "./instance.ts"
+export * from "./paths.ts"

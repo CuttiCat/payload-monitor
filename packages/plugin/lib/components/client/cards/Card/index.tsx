@@ -2,7 +2,7 @@ import type { FC, ReactNode } from "react"
 import { clsx } from "clsx"
 import type { LucideIcon } from "lucide-react"
 import type { FullyUndefinable } from "@cutticat/types"
-import { Icon } from "@/components/client/primitives/index.js"
+import { Icon } from "#/components/client/primitives/index.ts"
 import "./index.css"
 
 // Types

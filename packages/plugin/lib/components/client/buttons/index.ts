@@ -1,2 +1,2 @@
-export * from "./LiveButton/index.js"
-export * from "./RefreshButton/index.js"
+export * from "./LiveButton/index.tsx"
+export * from "./RefreshButton/index.tsx"

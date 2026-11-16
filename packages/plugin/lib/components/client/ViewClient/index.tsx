@@ -11,12 +11,12 @@ import {
   MemoryCard,
   ProcessCard,
   SystemCard,
-} from "@/components/client/cards/index.js"
-import { Toolbar } from "@/components/client/chrome/index.js"
-import { pollIntervalSelectorDefaultPresetsMs } from "@/components/client/selectors/index.js"
-import { defaultSnapshotsPollIntervalMs, useSnapshots, useTranslation } from "@/hooks/index.js"
-import { narrowSnapshotSamples } from "@/utils/index.js"
-import { readStoredPollInterval, writeStoredPollInterval } from "./storage.js"
+} from "#/components/client/cards/index.ts"
+import { Toolbar } from "#/components/client/chrome/index.ts"
+import { pollIntervalSelectorDefaultPresetsMs } from "#/components/client/selectors/index.ts"
+import { defaultSnapshotsPollIntervalMs, useSnapshots, useTranslation } from "#/hooks/index.ts"
+import { narrowSnapshotSamples } from "#/utils/index.ts"
+import { readStoredPollInterval, writeStoredPollInterval } from "./storage.ts"
 import "./index.css"
 
 // Types

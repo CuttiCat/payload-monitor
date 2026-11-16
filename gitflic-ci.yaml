@@ -1,10 +1,10 @@
-image: node:22.18
+# Matches the engines.node floor in package.json.
+image: node:24.14
 
 # Release: tag = package.json version without "v" (1.2.3), pipeline started on
 # the tag via UI or API. GitFlic does not create tag pipelines on git push.
 
 variables:
-  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
   NODE_OPTIONS: "--dns-result-order=ipv4first"
   NPM_MIRROR: "https://registry.npmmirror.com"
   # Directory of the published package; workspace repos point it at packages/<name>.
@@ -20,28 +20,25 @@ stages:
 # Bump the key if the cache goes bad.
 cache:
   key:
-    - pnpm-store-v10
+    - pnpm-store-v12
   paths:
     - .pnpm-store
 
 before_script:
   # GitFlic cache drops the +x bit. pnpm marks executables in the store with
   # an -exec suffix; node_modules hardlinks them, so fixing the store fixes
-  # every binary (biome, esbuild, ...).
+  # every binary (biome, ...).
   - |
     if [ -d .pnpm-store ]; then
       find .pnpm-store -type f -name '*-exec' -exec chmod a+x {} +
     fi
   # pnpm version comes from packageManager. npmjs from GitFlic runners is
   # flaky; npmmirror is the fallback (lockfile integrity still applies).
+  # Corepack is gone from Node.js 25+, so pnpm comes from npm.
   - |
     PNPM_VERSION=$(node -p 'require("./package.json").packageManager.split("@")[1].split("+")[0]')
-    corepack enable \
-      && { corepack install \
-        || COREPACK_NPM_REGISTRY="$NPM_MIRROR" corepack install; } \
-      || { corepack disable 2>/dev/null
-        npm install -g "pnpm@$PNPM_VERSION" --fetch-retries=5 \
-          || npm install -g "pnpm@$PNPM_VERSION" --fetch-retries=5 --registry "$NPM_MIRROR"; }
+    npm install -g "pnpm@$PNPM_VERSION" --fetch-retries=5 \
+      || npm install -g "pnpm@$PNPM_VERSION" --fetch-retries=5 --registry "$NPM_MIRROR"
     pnpm --version
   - pnpm config set store-dir "$CI_PROJECT_DIR/.pnpm-store"
   - |
@@ -70,8 +67,6 @@ build:
   stage: verify
   needs: [lint]
   script:
-    # The runner's default V8 heap is about 1 GB; tsdown's declaration emit exceeds it.
-    - export NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=2048"
     - pnpm run build
   artifacts:
     paths:
@@ -94,8 +89,15 @@ publish:
         echo "Tag $CI_COMMIT_TAG does not match $NAME version $VERSION" >&2
         exit 1
       fi
+      # The team runner mounts the npm token into every job; rotate it with
+      # bin/npm-token-rotate in the workspace. A project-level NPM_TOKEN
+      # variable is the fallback for other runners.
+      NPM_TOKEN_FILE=/run/cutticat-secrets/npm-token
+      if [ -r "$NPM_TOKEN_FILE" ]; then
+        NPM_TOKEN=$(cat "$NPM_TOKEN_FILE")
+      fi
       if [ -z "${NPM_TOKEN:-}" ]; then
-        echo "NPM_TOKEN is not set in GitFlic CI/CD variables" >&2
+        echo "No npm token: $NPM_TOKEN_FILE is missing and NPM_TOKEN is not set" >&2
         exit 1
       fi
 

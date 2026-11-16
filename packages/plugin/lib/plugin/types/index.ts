@@ -1,2 +1,2 @@
-export * from "./access.js"
-export * from "./options.js"
+export * from "./access.ts"
+export * from "./options.ts"

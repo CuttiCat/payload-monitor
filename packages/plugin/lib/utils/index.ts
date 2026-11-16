@@ -1,3 +1,3 @@
-export * from "./format.js"
-export * from "./math.js"
-export * from "./samples.js"
+export * from "./format.ts"
+export * from "./math.ts"
+export * from "./samples.ts"

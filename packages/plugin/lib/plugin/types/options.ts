@@ -1,5 +1,5 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import type { PluginAccess } from "./access.js"
+import type { PluginAccess } from "./access.ts"
 
 /** Options for {@link monitorPlugin}. */
 export type PluginOptions = FullyUndefinable<{

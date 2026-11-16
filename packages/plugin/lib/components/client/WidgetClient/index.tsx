@@ -16,12 +16,12 @@ import {
 import { Banner, ShimmerEffect } from "@payloadcms/ui"
 import { ms } from "@cutticat/ms"
 import type { FullyUndefinable } from "@cutticat/types"
-import { Card } from "@/components/client/cards/Card/index.js"
-import { DiskItem } from "@/components/client/cards/DisksCard/DiskItem/index.js"
-import { Fact, Icon } from "@/components/client/primitives/index.js"
-import "@/components/client/shared.css"
-import { useSnapshots, useTranslation } from "@/hooks/index.js"
-import { formatBytes, formatLoad, formatPercent, usagePercent } from "@/utils/index.js"
+import { Card } from "#/components/client/cards/Card/index.tsx"
+import { DiskItem } from "#/components/client/cards/DisksCard/DiskItem/index.tsx"
+import { Fact, Icon } from "#/components/client/primitives/index.ts"
+import "#/components/client/shared.css"
+import { useSnapshots, useTranslation } from "#/hooks/index.ts"
+import { formatBytes, formatLoad, formatPercent, usagePercent } from "#/utils/index.ts"
 import "./index.css"
 
 // Types

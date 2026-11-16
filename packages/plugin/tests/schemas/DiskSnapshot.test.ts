@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { DiskSnapshotSchema } from "@/schemas/DiskSnapshot.js"
+import { DiskSnapshotSchema } from "#/schemas/DiskSnapshot.ts"
 
 test("DiskSnapshotSchema parses a measured path", () => {
   const disk = {

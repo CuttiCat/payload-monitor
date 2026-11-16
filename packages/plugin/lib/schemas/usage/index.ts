@@ -1,3 +1,3 @@
-export * from "./BytesUsage.js"
-export * from "./Usage.js"
-export * from "./factory.js"
+export * from "./BytesUsage.ts"
+export * from "./Usage.ts"
+export * from "./factory.ts"

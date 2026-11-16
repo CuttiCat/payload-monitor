@@ -3,12 +3,12 @@ import { clsx } from "clsx"
 import { Zap } from "lucide-react"
 import { ms } from "@cutticat/ms"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import { Sparkline } from "@/components/client/primitives/index.js"
-import "@/components/client/shared.css"
-import { useTranslation } from "@/hooks/index.js"
-import type { EventLoopSnapshot } from "@/schemas/index.js"
-import { samplesToPoints, type Sample } from "@/utils/index.js"
-import { Card } from "../Card/index.js"
+import { Sparkline } from "#/components/client/primitives/index.ts"
+import "#/components/client/shared.css"
+import { useTranslation } from "#/hooks/index.ts"
+import type { EventLoopSnapshot } from "#/schemas/index.ts"
+import { samplesToPoints, type Sample } from "#/utils/index.ts"
+import { Card } from "../Card/index.tsx"
 
 // Types
 

@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { CpuSnapshotSchema } from "@/schemas/CpuSnapshot.js"
+import { CpuSnapshotSchema } from "#/schemas/CpuSnapshot.ts"
 
 test("CpuSnapshotSchema allows a missing percent and load", () => {
   assert.deepStrictEqual(CpuSnapshotSchema.parse({ count: 4 }), { count: 4 })

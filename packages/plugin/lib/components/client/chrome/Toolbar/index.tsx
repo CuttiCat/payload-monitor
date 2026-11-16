@@ -1,8 +1,8 @@
 import type { FC } from "react"
 import { clsx } from "clsx"
 import type { FullyUndefinable } from "@cutticat/types"
-import { LiveButton, RefreshButton } from "@/components/client/buttons/index.js"
-import { PollIntervalSelector } from "@/components/client/selectors/index.js"
+import { LiveButton, RefreshButton } from "#/components/client/buttons/index.ts"
+import { PollIntervalSelector } from "#/components/client/selectors/index.ts"
 import "./index.css"
 
 // Types

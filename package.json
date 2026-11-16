@@ -9,9 +9,9 @@
   },
   "homepage": "https://cutticat.com",
   "type": "module",
-  "packageManager": "pnpm@10.17.0",
+  "packageManager": "pnpm@12.21.0",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=24.14.0"
   },
   "scripts": {
     "lint": "biome check .",
@@ -28,7 +28,7 @@
     "test:coverage": "pnpm -r --if-present test:coverage"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.3.13",
+    "@biomejs/biome": "^2.6.7",
     "markdownlint-cli2": "^0.18.1"
   },
   "license": "MIT"

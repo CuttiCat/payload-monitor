@@ -5,11 +5,11 @@ import type { AdminViewServerProps } from "payload"
 import { formatAdminURL } from "payload/shared"
 import type { FC, ReactElement } from "react"
 import type { FullyUndefinable } from "@cutticat/types"
-import { ViewClient } from "@/components/client/ViewClient/index.js"
-import { getReadableDomains } from "@/plugin/access.js"
-import { endpointPath, viewKey, viewPath } from "@/plugin/constants.js"
-import { monitorTranslations } from "@/plugin/i18n/translations.js"
-import type { PluginAccess } from "@/plugin/types/access.js"
+import { ViewClient } from "#/components/client/ViewClient/index.tsx"
+import { getReadableDomains } from "#/plugin/access.ts"
+import { endpointPath, viewKey, viewPath } from "#/plugin/constants.ts"
+import { monitorTranslations } from "#/plugin/i18n/translations.ts"
+import type { PluginAccess } from "#/plugin/types/access.ts"
 
 /** Props of {@link View}: Payload view props and the plugin `access` option. */
 export type ViewProps = AdminViewServerProps & FullyUndefinable<{ access: PluginAccess }>

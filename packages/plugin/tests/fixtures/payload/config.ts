@@ -1,9 +1,9 @@
 import path from "node:path"
 import { sqliteAdapter } from "@payloadcms/db-sqlite"
 import { buildConfig } from "payload"
-import { monitorPlugin } from "@/plugin/plugin.js"
-import { Users } from "./collections/index.js"
-import { fixtureDatabasePath, fixtureDir } from "./paths.js"
+import { monitorPlugin } from "#/plugin/plugin.ts"
+import { Users } from "./collections/index.ts"
+import { fixtureDatabasePath, fixtureDir } from "./paths.ts"
 
 export default buildConfig({
   secret: "payload-monitor-fixture-secret-value",

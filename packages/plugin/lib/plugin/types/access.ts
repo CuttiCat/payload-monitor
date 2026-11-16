@@ -1,6 +1,6 @@
 import type { PayloadRequest } from "payload"
 import type { FullyUndefinable } from "@cutticat/types"
-import type { Snapshot, SnapshotDomain } from "@/schemas/Snapshot.js"
+import type { Snapshot, SnapshotDomain } from "#/schemas/Snapshot.ts"
 
 /**
  * Who sees the monitor. A single {@link MetricAccess} applies to every snapshot domain; a

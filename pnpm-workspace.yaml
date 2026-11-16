@@ -1,6 +1,10 @@
 packages:
   - packages/*
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
+permissions:
+  esbuild:
+    build: false
+  sharp:
+    build: false
+  tsdown:
+    skills: false

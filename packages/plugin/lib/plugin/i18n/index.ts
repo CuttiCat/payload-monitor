@@ -1,1 +1,1 @@
-export * from "./translations.js"
+export * from "./translations.ts"

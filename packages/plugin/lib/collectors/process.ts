@@ -1,4 +1,4 @@
-import type { ProcessSnapshot } from "@/schemas/ProcessSnapshot.js"
+import type { ProcessSnapshot } from "#/schemas/ProcessSnapshot.ts"
 
 /**
  * Memory and uptime of this Node process.

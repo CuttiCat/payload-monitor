@@ -43,5 +43,6 @@ Private Next.js + Payload 3 app. Layout matches other CuttiCat Payload sites (`s
   `src/payload/plugins/monitor.ts` with `access: isAdmin`; `disks` are `data/` and
   `packages/plugin`; the monitor widget is pinned on the home dashboard; admin i18n loads every
   Payload language pack from `@payloadcms/translations/all`
-- **tsconfig.json** — Next `jsx: react-jsx`; `next-env.d.ts` excluded so `tsc --noEmit` does not
-  need `.next`
+- **tsconfig.json** — TypeScript 6 (Next.js needs the TypeScript JS API); paths without
+  `baseUrl`, which TypeScript 6 deprecates; Next `jsx: react-jsx`; `next-env.d.ts` excluded so
+  `tsc --noEmit` does not need `.next`

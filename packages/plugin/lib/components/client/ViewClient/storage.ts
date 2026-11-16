@@ -1,4 +1,4 @@
-import { defaultSnapshotsPollIntervalMs } from "@/hooks/index.js"
+import { defaultSnapshotsPollIntervalMs } from "#/hooks/index.ts"
 
 // Constants
 

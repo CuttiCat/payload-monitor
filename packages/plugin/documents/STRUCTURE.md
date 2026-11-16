@@ -44,12 +44,11 @@ Node and RSC graphs.
         (`hero`, `hint`); `css.d.ts` (`declare module "*.css"`)
       - `server/` — RSC for the Payload import map (`View`, `NavLink`,
         `Widget`)
-  - `tests/` — Node.js test runner + tsx; mirrors `lib/` (`plugin/`, `collectors/`, `schemas/`,
-    `utils/`)
+  - `tests/` — Node.js test runner, native type stripping; mirrors `lib/` (`plugin/`,
+    `collectors/`, `schemas/`, `utils/`)
     - `fixtures/payload/` — SQLite Payload instance for HTTP tests (no Next admin)
       - `types.ts` — generated Payload types (committed)
   - `dist/` — build artifacts (generated, not committed)
-  - `.tsbuild/` — `tsc -b` declarations (generated, not committed)
   - `documents/` — package STRUCTURE and SCRIPTS (not published; `files` is `dist/**` only)
   - `screenshots/` — Monitor page and dashboard widget, linked from the README (not published)
   - `README.md` — npm package readme
@@ -58,7 +57,6 @@ Node and RSC graphs.
   - `package.json`
   - `tsconfig.json`
   - `tsconfig.build.json`
-  - `tsconfig.test.json`
   - `tsdown.config.ts`
 
 ## Library
@@ -88,7 +86,7 @@ Node and RSC graphs.
   interval `defaultSnapshotsPollIntervalMs` / 5s) and
   `useTranslation` (`useTranslation(monitorTranslations)` from `@cutticat/payload-i18n/client`).
   Client-only (`platform: "browser"`). The client graph still imports the source via
-  `@/hooks/index.js`
+  `#/hooks/index.ts`
 - **`/components/client`** — entry points `ViewClient` (view: history +
   sparklines) and `WidgetClient` (widget: current numbers, no charts) sit at the
   folder root. The rest is grouped: `buttons/` (`LiveButton`, `RefreshButton`),
@@ -117,13 +115,14 @@ separate subpaths so a Node import of the plugin cannot evaluate RSC or `'use cl
 
 ## Configuration
 
-- **tsconfig.json** — solution config: empty `files`, project references to build and test;
-  path alias `@/*` → `./lib/*`; JSX for admin components
-- **tsconfig.build.json** — `lib/` as its own program, generic Payload types (no fixture
-  `GeneratedTypes`)
-- **tsconfig.test.json** — `tests/` as its own program, including generated fixture types so
-  collection slugs are typed; consumes `lib/` through the build project's `.d.ts` so fixture
-  slugs never leak into the library
+- **package.json** `imports` — subpath import `#/*` → `./lib/*`; `lib/` and tests import through
+  it, and Node.js, TypeScript and tsdown all resolve it
+- **tsconfig.json** — TypeScript 7 for `lib/` and `tests/`; `.ts` import extensions and erasable
+  syntax only, so Node.js runs the sources as is; JSX for admin components; `lib` matches the
+  `engines.node` floor plus `dom`. The generated fixture `types.ts` is excluded, so its
+  `GeneratedTypes` never narrow Payload types for the library
+- **tsconfig.build.json** — `lib/` only for the build; `isolatedDeclarations` off for the zod
+  schemas
 - **tsdown.config.ts** — seven unbundled ESM targets:
   - `lib/index.ts` → `dist/plugin/` (`platform: "node"`)
   - `lib/schemas/index.ts` → `dist/schemas/` (`platform: "neutral"`)
@@ -135,11 +134,9 @@ separate subpaths so a Node import of the plugin cannot evaluate RSC or `'use cl
   Each graph includes the modules it imports. `'use client'` survives because graphs are not
   bundled. CSS uses tsdown `css.inject` (`@tsdown/css`): unbundled JS keeps
   `import "./index.css"`, and colocated files land next to it. `css.target: false`
-  leaves `@layer payload-default` as written. A folder with both `index.tsx` and
-  `index.css` currently emits `index2.js` beside `index.css`
-  ([tsdown#912](https://github.com/rolldown/tsdown/issues/912)); the public barrel
-  rewrites those specifiers. `package.json` `sideEffects` lists `**/*.css`. The rolldown
+  leaves `@layer payload-default` as written. `package.json` `sideEffects` lists `**/*.css`. The rolldown
   plugins `dynamicImportVarsPlugin` and `importGlobPlugin` turn the template `import()` of
-  `i18n/languages/*.json` into one import per file and compile each file into a module, so
+  `i18n/languages/*.json` into one import per file and compile each file into a module
+  (`languages/<code>.json.js`), so
   every target that includes `translations.ts` carries the languages without copying
 - **tsconfig.build.json** — also lists `lib/**/*.json` for the language files

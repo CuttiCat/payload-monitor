@@ -1,5 +1,5 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { Snapshot } from "@/schemas/Snapshot.js"
+import type { Snapshot } from "#/schemas/Snapshot.ts"
 
 /** A value tagged with the time it was recorded. */
 export type Sample<T> = {

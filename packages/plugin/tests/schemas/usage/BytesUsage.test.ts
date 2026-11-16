@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { BytesUsageSchema } from "@/schemas/usage/BytesUsage.js"
+import { BytesUsageSchema } from "#/schemas/usage/BytesUsage.ts"
 
 test("BytesUsageSchema accepts a size string", () => {
   const parsed = BytesUsageSchema.parse({ total: "10MB", used: "2MB" })

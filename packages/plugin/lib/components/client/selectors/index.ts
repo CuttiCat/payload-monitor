@@ -1,1 +1,1 @@
-export * from "./PollIntervalSelector/index.js"
+export * from "./PollIntervalSelector/index.tsx"

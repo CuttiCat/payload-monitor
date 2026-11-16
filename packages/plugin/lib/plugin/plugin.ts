@@ -1,10 +1,10 @@
 import type { Plugin } from "payload"
 import type { DeepReadonly } from "@cutticat/types"
-import { monitorTranslations } from "./i18n/translations.js"
-import type { PluginOptions } from "./types/options.js"
-import { getReadableDomains } from "./access.js"
-import { endpointPath, slug, viewKey, viewPath, widgetSlug } from "./constants.js"
-import { createHandler } from "./handler.js"
+import { monitorTranslations } from "./i18n/translations.ts"
+import type { PluginOptions } from "./types/options.ts"
+import { getReadableDomains } from "./access.ts"
+import { endpointPath, slug, viewKey, viewPath, widgetSlug } from "./constants.ts"
+import { createHandler } from "./handler.ts"
 
 const serverComponent = `${slug}/components/server`
 

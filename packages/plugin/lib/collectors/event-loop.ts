@@ -1,10 +1,13 @@
-import { monitorEventLoopDelay, type IntervalHistogram } from "node:perf_hooks"
-import type { EventLoopSnapshot } from "@/schemas/EventLoopSnapshot.js"
+import { monitorEventLoopDelay } from "node:perf_hooks"
+import type { EventLoopSnapshot } from "#/schemas/EventLoopSnapshot.ts"
 
 /** Sampling interval passed to `monitorEventLoopDelay`, in milliseconds. */
 const resolutionMs = 20
 
-let histogram: IntervalHistogram | undefined
+/** `IntervalHistogram` in @types/node 25, `ELDHistogram` in 24. */
+type Histogram = ReturnType<typeof monitorEventLoopDelay>
+
+let histogram: Histogram | undefined
 
 /**
  * Event-loop lag since the previous snapshot in this process, in milliseconds.
@@ -43,7 +46,7 @@ function nsToLagMs(ns: number): number {
  *
  * @returns The shared histogram.
  */
-function getHistogram(): IntervalHistogram {
+function getHistogram(): Histogram {
   if (histogram == null) {
     histogram = monitorEventLoopDelay({ resolution: resolutionMs })
     histogram.enable()

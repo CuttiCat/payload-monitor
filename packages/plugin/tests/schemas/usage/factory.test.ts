@@ -1,7 +1,7 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import { z } from "zod"
-import { createUsageSchema } from "@/schemas/usage/factory.js"
+import { createUsageSchema } from "#/schemas/usage/factory.ts"
 
 test("createUsageSchema parses total and used", () => {
   const parsed = createUsageSchema().parse({ total: 100, used: 40 })

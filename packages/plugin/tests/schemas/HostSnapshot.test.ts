@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { HostSnapshotSchema } from "@/schemas/HostSnapshot.js"
+import { HostSnapshotSchema } from "#/schemas/HostSnapshot.ts"
 
 const host = {
   platform: "darwin",

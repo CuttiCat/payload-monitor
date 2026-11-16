@@ -435,6 +435,6 @@ Playground: see [`packages/dev`](../dev). Contributing:
 
 ## Requirements
 
-- Node.js >= 22.18.0
-- pnpm >= 10.17.0
+- Node.js >= 24.14.0
+- pnpm >= 12.21.0
 - Payload CMS 3.80 or later (3.x)

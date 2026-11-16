@@ -2,10 +2,10 @@ import type { WidgetServerProps } from "payload"
 import { formatAdminURL } from "payload/shared"
 import type { FC, ReactElement } from "react"
 import type { FullyUndefinable } from "@cutticat/types"
-import { WidgetClient } from "@/components/client/WidgetClient/index.js"
-import { getReadableDomains } from "@/plugin/access.js"
-import { endpointPath } from "@/plugin/constants.js"
-import type { PluginAccess } from "@/plugin/types/access.js"
+import { WidgetClient } from "#/components/client/WidgetClient/index.tsx"
+import { getReadableDomains } from "#/plugin/access.ts"
+import { endpointPath } from "#/plugin/constants.ts"
+import type { PluginAccess } from "#/plugin/types/access.ts"
 
 /** Props of {@link Widget}: Payload widget props and the plugin `access` option. */
 export type WidgetProps = WidgetServerProps & FullyUndefinable<{ access: PluginAccess }>

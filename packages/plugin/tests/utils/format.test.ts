@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { emptyString, formatBytes, formatLoad, formatPercent } from "@/utils/index.js"
+import { emptyString, formatBytes, formatLoad, formatPercent } from "#/utils/index.ts"
 
 test("formatPercent uses one decimal place", () => {
   assert.strictEqual(formatPercent(12.34), "12.3%")

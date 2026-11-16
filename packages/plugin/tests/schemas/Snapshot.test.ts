@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { SnapshotSchema, snapshotDomains } from "@/schemas/Snapshot.js"
+import { SnapshotSchema, snapshotDomains } from "#/schemas/Snapshot.ts"
 
 test("SnapshotSchema allows a snapshot with no domains", () => {
   assert.deepStrictEqual(SnapshotSchema.parse({}), {})

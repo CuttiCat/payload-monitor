@@ -1,10 +1,10 @@
 import { z } from "zod"
-import { BytesUsageSchema } from "./usage/BytesUsage.js"
-import { CpuSnapshotSchema } from "./CpuSnapshot.js"
-import { DiskSnapshotSchema } from "./DiskSnapshot.js"
-import { EventLoopSnapshotSchema } from "./EventLoopSnapshot.js"
-import { HostSnapshotSchema } from "./HostSnapshot.js"
-import { ProcessSnapshotSchema } from "./ProcessSnapshot.js"
+import { BytesUsageSchema } from "./usage/BytesUsage.ts"
+import { CpuSnapshotSchema } from "./CpuSnapshot.ts"
+import { DiskSnapshotSchema } from "./DiskSnapshot.ts"
+import { EventLoopSnapshotSchema } from "./EventLoopSnapshot.ts"
+import { HostSnapshotSchema } from "./HostSnapshot.ts"
+import { ProcessSnapshotSchema } from "./ProcessSnapshot.ts"
 
 /**
  * Live metrics snapshot returned by {@link collectSnapshot}.

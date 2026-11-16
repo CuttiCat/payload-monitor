@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import os from "node:os"
 import { z } from "zod"
 import resolvePackage from "resolve-pkg"
-import type { HostSnapshot } from "@/schemas/HostSnapshot.js"
+import type { HostSnapshot } from "#/schemas/HostSnapshot.ts"
 
 const PackageJsonSchema = z.object({
   version: z.string(),

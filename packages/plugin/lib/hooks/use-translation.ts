@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslation as usePackageTranslation } from "@cutticat/payload-i18n/client"
-import { monitorTranslations } from "@/plugin/i18n/translations.js"
+import { monitorTranslations } from "#/plugin/i18n/translations.ts"
 
 /**
  * Payload `useTranslation` with `t` scoped to `cutticat.monitor`.

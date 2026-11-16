@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { PercentageSchema } from "@cutticat/zod-extras"
-import { LoadSnapshotSchema } from "./LoadSnapshot.js"
+import { LoadSnapshotSchema } from "./LoadSnapshot.ts"
 
 /**
  * CPU of the host visible to this process.
