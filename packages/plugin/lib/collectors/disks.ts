@@ -25,7 +25,7 @@ export async function collectDisks(paths: readonly string[]): Promise<DiskSnapsh
           },
         }
       } catch (error) {
-        return { path, error: error instanceof Error ? error.message : "statfs failed" }
+        return { path, error: Error.isError(error) ? error.message : "statfs failed" }
       }
     })
   )
