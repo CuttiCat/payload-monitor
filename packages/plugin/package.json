@@ -42,7 +42,7 @@
   },
   "dependencies": {
     "@cutticat/ms": "^1.1.0",
-    "@cutticat/payload-i18n": "^1.0.0",
+    "@cutticat/payload-i18n": "^2.0.0",
     "@cutticat/types": "^1.10.0",
     "@cutticat/zod-extras": "^2.4.1",
     "bytes": "^3.1.2",

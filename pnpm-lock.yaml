@@ -234,8 +234,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0
       '@cutticat/payload-i18n':
-        specifier: ^1.0.0
-        version: 1.0.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: ^2.0.0
+        version: 2.0.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@cutticat/types':
         specifier: ^1.10.0
         version: 1.10.0
@@ -446,9 +446,9 @@ packages:
     resolution: {integrity: sha512-/bxe0m1J1vPOFu86ZVQblqIzOku6/6BY0zlOdnEdldfZ2988kT78so10ddeZKyJ1o6Uf6o/7AVTsKEdYuldgDQ==}
     engines: {node: '>=22.18.0'}
 
-  '@cutticat/payload-i18n@1.0.0':
-    resolution: {integrity: sha512-Y11ZADNkCHPD/K87g13ylf02xR73Fio65Fml+/8h3ho6n13Ta+CGBp8d7XNPdmJJJdbuAJZnwNMXBAzzpNgwlw==}
-    engines: {node: '>=22.18.0'}
+  '@cutticat/payload-i18n@2.0.0':
+    resolution: {integrity: sha512-cRZj7PZ+t7JC7Og4ERq0qfl+DPCsSgn7pX1DMgbm+FexhTNF4f3NwKITScsr+nli6zFqDWI678uaMCRlFwPXlQ==}
+    engines: {node: '>=24.14.0'}
     peerDependencies:
       '@payloadcms/translations': '>=3.80.0 <4.0.0'
       '@payloadcms/ui': '>=3.80.0 <4.0.0'
@@ -3515,7 +3515,7 @@ snapshots:
     dependencies:
       '@cutticat/types': 1.10.0
 
-  '@cutticat/payload-i18n@1.0.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@cutticat/payload-i18n@2.0.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       '@cutticat/types': 1.10.0
       '@payloadcms/translations': 3.88.0

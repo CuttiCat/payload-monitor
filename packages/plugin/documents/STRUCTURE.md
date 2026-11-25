@@ -28,7 +28,7 @@ Node and RSC graphs.
   - `lib/` — library source
     - `index.ts` — `@cutticat/payload-monitor` (plugin)
     - `plugin/` — `monitorPlugin`, HTTP handler, access check, route constants, i18n, options
-      - `i18n/` — `@cutticat/payload-i18n` copy
+      - `i18n/` — `@cutticat/payload-i18n` translations and their language files
         - `translations.ts` — `monitorTranslations`: namespace, language list, loader
         - `languages/` — one JSON file per Payload language; `plugin.ts` loads them on the server
     - `collectors/` — `collectSnapshot` and per-domain `collect*`

@@ -1,7 +1,7 @@
 import { createTranslations } from "@cutticat/payload-i18n"
 
 /**
- * Admin copy under `cutticat.monitor`, one JSON file per language in `languages/`.
+ * Admin translations under `cutticat.monitor`, one JSON file per language in `languages/`.
  *
  * Host `i18n.translations` override any string. What a language lacks comes from the host fallback
  * language.

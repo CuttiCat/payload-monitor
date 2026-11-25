@@ -285,7 +285,7 @@ From there:
 - Read `endpointPath`, `viewPath`, `viewKey`, `widgetSlug` so a custom view still hits the
   registered route instead of inventing a parallel string.
 - Translate in a custom view with `monitorTranslations.t(i18n, …)` on the server or
-  `useTranslation()` from `/hooks` on the client. Both take the monitor's message names.
+  `useTranslation()` from `/hooks` on the client. Both take the monitor's translation keys.
 - Parse JSON with `SnapshotSchema` from `/schemas`, or compose the built-in `/components/client`
   cards in your own dashboard. Occupancy percent is `usagePercent` from `/utils`.
 - Poll from a custom `'use client'` view with `useSnapshots` / `useTranslation` from
@@ -342,10 +342,10 @@ domains.
 
 ### i18n (`.`)
 
-- `monitorTranslations` — the `@cutticat/payload-i18n` translations of the admin copy:
+- `monitorTranslations` — the `@cutticat/payload-i18n` translations of the admin:
   - `t(i18n, "navLabel")` — translate through a Payload `i18n`; `cores` needs `{ count }`
-  - `lazy("navLabel")` — `({ i18n }) => string` for admin options
-  - `languages`, `load` — language list and loader of the built-in copy
+  - `lazy("navLabel")` — `({ i18n, t }) => string` for admin options
+  - `languages`, `load` — language list and loader of the built-in translations
 
 ### Collectors (`/collectors`)
 
@@ -387,7 +387,7 @@ Application code should not import these by hand unless you are replacing a spec
   (`value` is the snapshot)
 - `defaultSnapshotsPollIntervalMs` — default poll period (`5000`)
 - `useTranslation()` — Payload `useTranslation` with `t` scoped to `cutticat.monitor` and
-  plural forms by the admin language
+  count variants by the admin language
 
 ### Snapshot schemas (`/schemas`)
 
