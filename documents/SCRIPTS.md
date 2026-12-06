@@ -9,6 +9,7 @@
 - [Requirements](#requirements)
 - [Linting and formatting](#linting-and-formatting)
 - [Delegated scripts](#delegated-scripts)
+- [Git hooks](#git-hooks)
 
 ## Overview
 
@@ -143,3 +144,25 @@ pnpm run test:coverage
 ```
 
 Coverage; only the plugin has this script.
+
+## Git hooks
+
+### `prepare`
+
+```bash
+pnpm run prepare
+```
+
+**Description**: Installs git hooks from `.husky/`; `pnpm install` runs it by itself. Without
+`.git` (a CI artifact, a tarball) husky does nothing and exits with 0  
+**Command**: `husky`
+
+| Hook | Checks | Time |
+| --- | --- | --- |
+| `pre-commit` | `biome check --staged` on staged files | seconds |
+| `pre-push` | `lint`, `lint:md`, `test`, `build` on each pushed branch tip | seconds |
+
+`pre-push` runs the same scripts as [`gitflic-ci.yaml`](../gitflic-ci.yaml) except publishing.
+Change both together: a library that adapts its CI adapts the hook too. The hook prints the
+Node.js it runs on: a Git GUI or a non-interactive shell may pick another one from `PATH`. What
+the hooks check and how to skip them: see [CONTRIBUTING.md](./CONTRIBUTING.md#git-hooks).

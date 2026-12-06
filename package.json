@@ -25,10 +25,12 @@
     "typecheck": "pnpm -r --parallel --if-present typecheck",
     "test": "pnpm -r --if-present test",
     "test:watch": "pnpm -r --if-present test:watch",
-    "test:coverage": "pnpm -r --if-present test:coverage"
+    "test:coverage": "pnpm -r --if-present test:coverage",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
+    "husky": "^9.1.7",
     "markdownlint-cli2": "^0.18.1"
   },
   "license": "MIT"

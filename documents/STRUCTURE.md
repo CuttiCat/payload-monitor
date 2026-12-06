@@ -37,6 +37,7 @@ Package layout lives next to the code:
   - `.editorconfig`
   - `.gitignore`
   - `.gitattributes`
+  - `.husky/` — git hooks (`pre-commit`, `pre-push`), installed by `pnpm install`
   - `.vscode/`
     - `settings.json`
     - `extensions.json`
