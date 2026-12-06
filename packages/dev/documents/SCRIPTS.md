@@ -24,8 +24,8 @@ Workspace lint/format: [root SCRIPTS](../../../documents/SCRIPTS.md).
 pnpm run dev
 ```
 
-**Description**: Starts Next.js on port 3000  
-**Command**: `next dev --port 3000`
+**Description**: Starts Next.js on port 3000 or on `PORT`  
+**Command**: `next dev`
 
 Open [http://localhost:3000/admin](http://localhost:3000/admin). Every boot makes sure two users exist:
 
