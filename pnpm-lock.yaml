@@ -243,8 +243,8 @@ importers:
         specifier: ^1.10.0
         version: 1.10.0
       '@cutticat/zod-extras':
-        specifier: ^2.4.1
-        version: 2.4.1
+        specifier: ^3.0.0
+        version: 3.0.0(zod@4.5.4)
       bytes:
         specifier: ^3.1.2
         version: 3.1.2
@@ -478,9 +478,11 @@ packages:
     resolution: {integrity: sha512-XdPE3wxIQRUH0FOVBVpbcpaiWYVpYhEgIlwM+wfprSJ2yHzyGqTcRB1vsd21WPgk+hsD+JR0/gJk7bzEwTU9fw==}
     engines: {node: '>=22.0.0'}
 
-  '@cutticat/zod-extras@2.4.1':
-    resolution: {integrity: sha512-WFb+n6eAZR0F2O8P2p9YatdPKIIVo6xplgrVhZe7+ME/ajwM//y28C1xPEBF0t6K9MY1Lbcn0m1io2emZ2u9kw==}
-    engines: {node: '>=22.0.0'}
+  '@cutticat/zod-extras@3.0.0':
+    resolution: {integrity: sha512-sSVS0uI8ad2HtsVqSvXYsaB3Q3o5B2csE6OtuNyG34g1RxHyQJz4G7FHtO4820OQW0EHy2BINZt1VNh9owu+Og==}
+    engines: {node: '>=24.14.0'}
+    peerDependencies:
+      zod: ^4.1.0
 
   '@date-fns/tz@1.2.0':
     resolution: {integrity: sha512-LBrd7MiJZ9McsOgxqWX7AaxrDjcFVjWH/tIKJd7pnR7McaslGYOP1QmmiBXdJH/H/yLCT+rcQ7FaPBUxRGUtrg==}
@@ -3544,7 +3546,7 @@ snapshots:
     dependencies:
       uuid: 13.0.2
 
-  '@cutticat/zod-extras@2.4.1':
+  '@cutticat/zod-extras@3.0.0(zod@4.5.4)':
     dependencies:
       '@cutticat/ms': 1.1.0
       '@cutticat/types': 1.10.0

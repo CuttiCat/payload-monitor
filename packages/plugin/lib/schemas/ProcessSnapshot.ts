@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { DataSizeSchema, DurationSchema } from "@cutticat/zod-extras"
+import { DataSizeBytesSchema, DurationMsSchema } from "@cutticat/zod-extras"
 import { BytesUsageSchema } from "./usage/BytesUsage.ts"
 
 /**
@@ -9,9 +9,9 @@ import { BytesUsageSchema } from "./usage/BytesUsage.ts"
  * `uptime` is milliseconds since this process started.
  */
 export const ProcessSnapshotSchema = z.object({
-  rss: DataSizeSchema,
+  rss: DataSizeBytesSchema,
   heap: BytesUsageSchema,
-  uptime: DurationSchema,
+  uptime: DurationMsSchema,
 })
 
 /** Type inferred from {@link ProcessSnapshotSchema}. */

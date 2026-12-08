@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { PercentageSchema } from "@cutticat/zod-extras"
+import { ClampedPercentageSchema } from "@cutticat/zod-extras"
 import { LoadSnapshotSchema } from "./LoadSnapshot.ts"
 
 /**
@@ -10,7 +10,7 @@ import { LoadSnapshotSchema } from "./LoadSnapshot.ts"
  */
 export const CpuSnapshotSchema = z.object({
   count: z.number().int().positive(),
-  percent: PercentageSchema.optional(),
+  percent: ClampedPercentageSchema.optional(),
   load: LoadSnapshotSchema.optional(),
 })
 

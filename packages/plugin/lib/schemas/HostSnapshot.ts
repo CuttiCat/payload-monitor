@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { DurationSchema, NonEmptyStringSchema } from "@cutticat/zod-extras"
+import { DurationMsSchema } from "@cutticat/zod-extras"
 
 /**
  * Host identity, runtime versions, and uptime.
@@ -8,12 +8,12 @@ import { DurationSchema, NonEmptyStringSchema } from "@cutticat/zod-extras"
  * `uptime` is milliseconds since the machine booted.
  */
 export const HostSnapshotSchema = z.object({
-  platform: NonEmptyStringSchema,
-  arch: NonEmptyStringSchema,
-  hostname: NonEmptyStringSchema,
-  uptime: DurationSchema,
-  node: NonEmptyStringSchema,
-  payload: NonEmptyStringSchema.optional(),
+  platform: z.string().trim().min(1),
+  arch: z.string().trim().min(1),
+  hostname: z.string().trim().min(1),
+  uptime: DurationMsSchema,
+  node: z.string().trim().min(1),
+  payload: z.string().trim().min(1).optional(),
 })
 
 /** Type inferred from {@link HostSnapshotSchema}. */

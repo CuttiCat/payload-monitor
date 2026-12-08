@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { DurationSchema } from "@cutticat/zod-extras"
+import { DurationMsSchema } from "@cutticat/zod-extras"
 
 /**
  * Event-loop lag since the previous snapshot in this process, in milliseconds.
@@ -8,8 +8,8 @@ import { DurationSchema } from "@cutticat/zod-extras"
  * The first sample after the histogram starts is typically near zero.
  */
 export const EventLoopSnapshotSchema = z.object({
-  mean: DurationSchema,
-  max: DurationSchema,
+  mean: DurationMsSchema,
+  max: DurationMsSchema,
 })
 
 /** Type inferred from {@link EventLoopSnapshotSchema}. */
