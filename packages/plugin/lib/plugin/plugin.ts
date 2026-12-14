@@ -57,6 +57,9 @@ export function monitorPlugin({
         ...config.admin.components.views,
         [viewKey]: {
           Component: { path: viewComponent, serverProps },
+          // Payload builds a custom view's tab title from this static meta, without the admin
+          // language
+          meta: { title: "Monitor" },
           path: viewPath,
         },
       }
