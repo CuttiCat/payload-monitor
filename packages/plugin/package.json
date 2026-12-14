@@ -3,7 +3,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "4.3.0",
+  "version": "4.3.1",
   "description": "Live host metrics (memory, CPU, disk, uptime) in the Payload CMS admin panel",
   "author": "Maksim Victorovich Fomin",
   "repository": {
