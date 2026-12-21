@@ -3,7 +3,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "4.3.1",
+  "version": "4.3.2",
   "description": "Live host metrics (memory, CPU, disk, uptime) in the Payload CMS admin panel",
   "author": "Maksim Victorovich Fomin",
   "repository": {
@@ -41,10 +41,10 @@
     "test:coverage": "node --test --test-concurrency=1 --test-force-exit --experimental-test-coverage \"./tests/**/*.test.ts\""
   },
   "dependencies": {
-    "@cutticat/ms": "^1.1.0",
-    "@cutticat/payload-i18n": "^2.0.0",
-    "@cutticat/types": "^1.10.0",
-    "@cutticat/zod-extras": "^3.0.0",
+    "@cutticat/ms": "^1.2.1",
+    "@cutticat/payload-i18n": "^2.1.0",
+    "@cutticat/types": "^2.3.0",
+    "@cutticat/zod-extras": "^3.0.1",
     "bytes": "^3.1.2",
     "clsx": "^2.1.1",
     "lucide-react": "^1.46.0",

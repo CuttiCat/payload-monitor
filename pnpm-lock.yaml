@@ -234,17 +234,17 @@ importers:
   packages/plugin:
     dependencies:
       '@cutticat/ms':
-        specifier: ^1.1.0
-        version: 1.1.0
+        specifier: ^1.2.1
+        version: 1.2.1
       '@cutticat/payload-i18n':
-        specifier: ^2.0.0
-        version: 2.0.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: ^2.1.0
+        version: 2.1.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@cutticat/types':
-        specifier: ^1.10.0
-        version: 1.10.0
+        specifier: ^2.3.0
+        version: 2.3.0
       '@cutticat/zod-extras':
-        specifier: ^3.0.0
-        version: 3.0.0(zod@4.5.4)
+        specifier: ^3.0.1
+        version: 3.0.1(zod@4.5.4)
       bytes:
         specifier: ^3.1.2
         version: 3.1.2
@@ -436,21 +436,33 @@ packages:
   '@borewit/text-codec@0.2.2':
     resolution: {integrity: sha512-DDaRehssg1aNrH4+2hnj1B7vnUGEjU6OIlyRdkMd0aUdIUvKXrJfXsy8LVtXAy7DRvYVluWbMspsRhz2lcW0mQ==}
 
+  '@cutticat/country-code-emoji@1.1.0':
+    resolution: {integrity: sha512-C7XF7GSKUsUDaaytnVEEdCvXE9pNtil9Qm8NKK9jqjQgi0nowmdPPK/QYvxjNbZS0vBy/Sd2tLJ9c7g/gdseWg==}
+    engines: {node: '>=24.14.0'}
+
   '@cutticat/fs-extras@3.0.1':
     resolution: {integrity: sha512-A5Z9pOkPjkjn3/XJEH8m/cM8sHK5azasrR4Wjhr0dDzwXkS/FYxGXn5DAutnTqH8cik7/DEwBd6sipKMpe+KDg==}
     engines: {node: '>=22.18.0'}
+
+  '@cutticat/i18n@2.0.0':
+    resolution: {integrity: sha512-OmeQMU6Y+O5lXE3SUfKimAQdr9RsTt5yTu9PAvR02tbL9WE7OX4GgGtau8Oc4pL72LWOVwbqhDMyukEI2libpg==}
+    engines: {node: '>=24.14.0'}
 
   '@cutticat/md-url-map@2.1.0':
     resolution: {integrity: sha512-HDCIxabyjwZ8Dvd5WPbADn2JEBoAyr1aIqGX2iaDZGlkOFLu7hPe74EnHR/j0gsxo0RVYLJpQoC/cXyzMxgp9Q==}
     engines: {node: '>=24.14.0'}
     hasBin: true
 
-  '@cutticat/ms@1.1.0':
-    resolution: {integrity: sha512-/bxe0m1J1vPOFu86ZVQblqIzOku6/6BY0zlOdnEdldfZ2988kT78so10ddeZKyJ1o6Uf6o/7AVTsKEdYuldgDQ==}
-    engines: {node: '>=22.18.0'}
+  '@cutticat/ms@1.2.1':
+    resolution: {integrity: sha512-fEwcThktgw3utXs2sNhnwGW3/uXtnQDz8Ul7mPsYwXY3VT0DK9cKvAYUTDLyecXAFpOpiVNeSHNErxTD4MxT+w==}
+    engines: {node: '>=24.14.0'}
 
-  '@cutticat/payload-i18n@2.0.0':
-    resolution: {integrity: sha512-cRZj7PZ+t7JC7Og4ERq0qfl+DPCsSgn7pX1DMgbm+FexhTNF4f3NwKITScsr+nli6zFqDWI678uaMCRlFwPXlQ==}
+  '@cutticat/objects@4.3.0':
+    resolution: {integrity: sha512-pma0z6mT4siPsyUrIBONx+KfMOptUgalnEja2f9XEy49qLaWIdvPj4iCJPd73Tts2qabGnaFLv/bTE5Wgu/cNA==}
+    engines: {node: '>=24.14.0'}
+
+  '@cutticat/payload-i18n@2.1.0':
+    resolution: {integrity: sha512-qfU2bXAmruETETMvtr6Tneqv+LmiOg+RxPuaVgXp8yqzETNXmF128eA47deOx6MxLb+0mxnSlmi6kuZb1YdVBw==}
     engines: {node: '>=24.14.0'}
     peerDependencies:
       '@payloadcms/translations': '>=3.80.0 <4.0.0'
@@ -466,20 +478,32 @@ packages:
       react-dom:
         optional: true
 
+  '@cutticat/properties@2.0.0':
+    resolution: {integrity: sha512-LgSGyqm8C55w4QDsur5/lh1aIOtEzsYUogy2ki1rUBUXADzyGPIRuB+vJatHfO29KBKIX3s7kJ/H0nyrkqwAsw==}
+    engines: {node: '>=24.14.0'}
+
   '@cutticat/text@1.1.1':
     resolution: {integrity: sha512-bmTqUpLeb94W4XYflabq51uGeaK6yAYpdrcKN7r4epTTsQPjqVimyql+DGh3TnNDzH5Z8Tn54DzXmsCHtlfmGg==}
     engines: {node: '>=22.0.0'}
+
+  '@cutticat/text@2.2.1':
+    resolution: {integrity: sha512-1QchAtR35rB2QoJl03AMF1lbzNQVIPrusTOfXM++drzrMa0R9D0EJT0aE0jH7korREmahiK/SIgYp8syCdHfig==}
+    engines: {node: '>=24.14.0'}
 
   '@cutticat/types@1.10.0':
     resolution: {integrity: sha512-0/G/qBBBLeUkYG9JUYiWt5Wsa3Z1EsdWDpJyCWWh6X8BS30Bwp0XiR/IUCayWznMTfoobk3T8gkj4kadAyE96w==}
     engines: {node: '>=22.0.0'}
 
+  '@cutticat/types@2.3.0':
+    resolution: {integrity: sha512-zabl0D5ll1jOoSlHjiYuj8U81oXQ/78ijEaY+HIuRURMpEiK9f2tCYTSWXjAW2r9eolSIO9KOL/d8e5MCZ+2Rw==}
+    engines: {node: '>=24.14.0'}
+
   '@cutticat/uuids@1.1.0':
     resolution: {integrity: sha512-XdPE3wxIQRUH0FOVBVpbcpaiWYVpYhEgIlwM+wfprSJ2yHzyGqTcRB1vsd21WPgk+hsD+JR0/gJk7bzEwTU9fw==}
     engines: {node: '>=22.0.0'}
 
-  '@cutticat/zod-extras@3.0.0':
-    resolution: {integrity: sha512-sSVS0uI8ad2HtsVqSvXYsaB3Q3o5B2csE6OtuNyG34g1RxHyQJz4G7FHtO4820OQW0EHy2BINZt1VNh9owu+Og==}
+  '@cutticat/zod-extras@3.0.1':
+    resolution: {integrity: sha512-cTNfluIiSZrOfSVfgbBi3scAKfJxC98iUzwNEHxEijzUOhWlV8RPd9b11G/b/fzscqSZekZSLR1/4B0LzAM1vQ==}
     engines: {node: '>=24.14.0'}
     peerDependencies:
       zod: ^4.1.0
@@ -2232,6 +2256,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3507,9 +3532,19 @@ snapshots:
 
   '@borewit/text-codec@0.2.2': {}
 
+  '@cutticat/country-code-emoji@1.1.0': {}
+
   '@cutticat/fs-extras@3.0.1':
     dependencies:
       '@cutticat/types': 1.10.0
+
+  '@cutticat/i18n@2.0.0':
+    dependencies:
+      '@cutticat/country-code-emoji': 1.1.0
+      '@cutticat/objects': 4.3.0
+      '@cutticat/properties': 2.0.0
+      '@cutticat/text': 2.2.1
+      '@cutticat/types': 2.3.0
 
   '@cutticat/md-url-map@2.1.0':
     dependencies:
@@ -3521,13 +3556,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@cutticat/ms@1.1.0':
+  '@cutticat/ms@1.2.1':
     dependencies:
-      '@cutticat/types': 1.10.0
+      '@cutticat/types': 2.3.0
 
-  '@cutticat/payload-i18n@2.0.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@cutticat/objects@4.3.0':
     dependencies:
-      '@cutticat/types': 1.10.0
+      '@cutticat/types': 2.3.0
+
+  '@cutticat/payload-i18n@2.1.0(@payloadcms/translations@3.88.0)(@payloadcms/ui@3.88.0(@types/react@19.2.18)(monaco-editor@0.56.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@7.0.2))(payload@3.88.0(graphql@16.14.2)(typescript@7.0.2))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+    dependencies:
+      '@cutticat/i18n': 2.0.0
+      '@cutticat/types': 2.3.0
       '@payloadcms/translations': 3.88.0
       payload: 3.88.0(graphql@16.14.2)(typescript@7.0.2)
     optionalDependencies:
@@ -3535,21 +3575,32 @@ snapshots:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
 
+  '@cutticat/properties@2.0.0':
+    dependencies:
+      '@cutticat/objects': 4.3.0
+      '@cutticat/types': 2.3.0
+
   '@cutticat/text@1.1.1':
     dependencies:
       '@cutticat/types': 1.10.0
       safe-stable-stringify: 2.5.0
 
+  '@cutticat/text@2.2.1':
+    dependencies:
+      '@cutticat/types': 2.3.0
+
   '@cutticat/types@1.10.0': {}
+
+  '@cutticat/types@2.3.0': {}
 
   '@cutticat/uuids@1.1.0':
     dependencies:
       uuid: 13.0.2
 
-  '@cutticat/zod-extras@3.0.0(zod@4.5.4)':
+  '@cutticat/zod-extras@3.0.1(zod@4.5.4)':
     dependencies:
-      '@cutticat/ms': 1.1.0
-      '@cutticat/types': 1.10.0
+      '@cutticat/ms': 1.2.1
+      '@cutticat/types': 2.3.0
       '@cutticat/uuids': 1.1.0
       bytes: 3.1.2
       cron-parser: 5.10.0
