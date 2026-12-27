@@ -30,5 +30,10 @@
     "@types/react-dom": "^19.2.3",
     "typescript": "^6.0.3"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependenciesMeta": {
+    "@cutticat/payload-monitor": {
+      "injected": true
+    }
+  }
 }

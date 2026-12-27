@@ -55,5 +55,6 @@ Package layout lives next to the code:
   `esbuild` and `sharp` and the tsdown agent skills are denied. esbuild comes in through Payload
   (`tsx`), tsdown and drizzle-kit, sharp through Next.js; both ship prebuilt binaries as optional
   dependencies, and their scripts only check or rebuild those; `@cutticat/*` skips the one-day
-  `minimumReleaseAge` delay, since our own CI publishes it
+  `minimumReleaseAge` delay, since our own CI publishes it. `syncInjectedDepsAfterScripts` refreshes
+  the playground's injected copy of the plugin after `build`
 - **biome.json** — Markdown formatter off, markdownlint owns `.md`

@@ -38,7 +38,7 @@ account settings — the playground registers every Payload language pack.
 SQLite lives in `data/` (gitignored except `.gitkeep`). Delete that folder to reset the database
 and recreate the users.
 
-Rebuild the plugin after source changes if Next is already running.
+Rebuild the plugin after source changes and restart Next if it is running.
 
 ### `clean`
 

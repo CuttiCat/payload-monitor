@@ -24,8 +24,8 @@ playground closes the monitor with `access: isAdmin`, so the editor has no link,
 on the page, and 403 from the endpoint. The playground loads every Payload admin language; switch
 locale in account settings to check plugin copy.
 
-The app loads the plugin from `packages/plugin/dist` (`workspace:*`). Rebuild the plugin after you
-change `lib/` if Next is already running.
+The app loads the plugin from an injected copy of `packages/plugin`, which pnpm refreshes after
+`pnpm run build`. Rebuild the plugin after you change `lib/`, then restart Next if it is running.
 
 ## Documentation
 

@@ -12,8 +12,8 @@
 
 Private Next.js + Payload 3 app. Layout matches other CuttiCat Payload sites (`src/app`,
 `src/payload`, `src/lib`) without their product code. It depends on
-`@cutticat/payload-monitor` via `workspace:*` and loads the built plugin from
-`packages/plugin/dist`.
+`@cutticat/payload-monitor` via `workspace:*` as an injected copy of `packages/plugin`, built
+output included (see [Configuration](#configuration)).
 
 ## Package directory
 
@@ -43,6 +43,9 @@ Private Next.js + Payload 3 app. Layout matches other CuttiCat Payload sites (`s
   `src/payload/plugins/monitor.ts` with `access: isAdmin`; `disks` are `data/` and
   `packages/plugin`; the monitor widget is pinned on the home dashboard; admin i18n loads every
   Payload language pack from `@payloadcms/translations/all`
+- **package.json** `dependenciesMeta` — the plugin is injected: with a plain workspace link it would
+  load its own TypeScript 7 build of `@payloadcms/ui`, the admin would run two copies of it, and the
+  plugin components would find the admin context empty and fail
 - **tsconfig.json** — TypeScript 6 (Next.js needs the TypeScript JS API); paths without
   `baseUrl`, which TypeScript 6 deprecates; Next `jsx: react-jsx`; `next-env.d.ts` excluded so
   `tsc --noEmit` does not need `.next`
