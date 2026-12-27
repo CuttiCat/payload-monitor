@@ -1,7 +1,7 @@
 import type { PayloadRequest } from "payload"
 import type { DeepReadonly } from "@cutticat/types"
 import { type SnapshotDomain, snapshotDomains } from "#/schemas/Snapshot.ts"
-import type { MetricAccess, PluginAccess } from "./types/access.ts"
+import type { MetricAccess, PluginAccess } from "./types.ts"
 
 /**
  * Snapshot domains that `req` may read under the plugin `access` option.

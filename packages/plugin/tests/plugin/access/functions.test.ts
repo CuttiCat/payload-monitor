@@ -1,8 +1,8 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import type { PayloadRequest } from "payload"
-import { getReadableDomains } from "#/plugin/access.ts"
-import type { MetricAccess, PluginAccess } from "#/plugin/types/access.ts"
+import { getReadableDomains } from "#/plugin/access/functions.ts"
+import type { MetricAccess, PluginAccess } from "#/plugin/access/types.ts"
 import { snapshotDomains } from "#/schemas/Snapshot.ts"
 
 // Tests

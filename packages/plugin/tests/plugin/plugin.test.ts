@@ -1,13 +1,12 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import type { Config, PayloadComponent, PayloadRequest } from "payload"
-import { getReadableDomains } from "#/plugin/access.ts"
+import { getReadableDomains, type PluginAccess } from "#/plugin/access/index.ts"
 import { endpointPath, viewKey, viewPath, widgetSlug } from "#/plugin/constants.ts"
 import deMessages from "#/plugin/i18n/languages/de.json" with { type: "json" }
 import enMessages from "#/plugin/i18n/languages/en.json" with { type: "json" }
 import ruMessages from "#/plugin/i18n/languages/ru.json" with { type: "json" }
 import { monitorPlugin } from "#/plugin/plugin.ts"
-import type { PluginAccess } from "#/plugin/types/access.ts"
 import { snapshotDomains } from "#/schemas/Snapshot.ts"
 
 // Types

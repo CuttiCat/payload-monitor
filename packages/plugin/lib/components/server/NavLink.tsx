@@ -4,10 +4,9 @@ import { headers } from "next/headers.js"
 import { createLocalReq, type PayloadRequest, type ServerProps } from "payload"
 import { formatAdminURL } from "payload/shared"
 import type { FullyUndefinable } from "@cutticat/types"
-import { getReadableDomains } from "#/plugin/access.ts"
+import { getReadableDomains, type PluginAccess } from "#/plugin/access/index.ts"
 import { viewKey, viewPath } from "#/plugin/constants.ts"
 import { monitorTranslations } from "#/plugin/i18n/translations.ts"
-import type { PluginAccess } from "#/plugin/types/access.ts"
 
 const baseClass = "nav"
 

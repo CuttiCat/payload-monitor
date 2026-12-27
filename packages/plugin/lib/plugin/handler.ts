@@ -2,8 +2,7 @@ import type { PayloadHandler } from "payload"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
 import { collectSnapshot } from "#/collectors/full.ts"
 import { snapshotDomains } from "#/schemas/Snapshot.ts"
-import type { PluginAccess } from "./types/access.ts"
-import { getReadableDomains } from "./access.ts"
+import { getReadableDomains, type PluginAccess } from "./access/index.ts"
 
 /** Disk paths and access for {@link createHandler}. */
 export type CreateHandlerOptions = FullyUndefinable<{
