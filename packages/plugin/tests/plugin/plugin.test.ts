@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { Config, PayloadComponent, PayloadRequest } from "payload"
 import { getReadableDomains, type PluginAccess } from "#/plugin/access/index.ts"

@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { Endpoint, PayloadRequest } from "payload"
 import { endpointPath } from "#/plugin/constants.ts"

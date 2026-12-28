@@ -1,7 +1,7 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { Snapshot } from "#/schemas/index.ts"
-import { narrowSnapshotSamples, samplesToPoints, type Sample } from "#/utils/index.ts"
+import { narrowSnapshotSamples, type Sample, samplesToPoints } from "#/utils/index.ts"
 
 test("narrowSnapshotSamples keeps the domain and drops holes", () => {
   const at = new Date(0)

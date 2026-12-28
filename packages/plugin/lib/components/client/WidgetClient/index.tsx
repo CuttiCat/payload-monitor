@@ -1,19 +1,19 @@
 "use client"
 
-import { useCallback, type FC, type PropsWithChildren } from "react"
+import { Banner, ShimmerEffect } from "@payloadcms/ui"
 import { clsx } from "clsx"
 import {
   Box,
   Clock,
   Cpu,
   Hexagon,
+  type LucideIcon,
   MemoryStick,
   Package,
   Server,
   Zap,
-  type LucideIcon,
 } from "lucide-react"
-import { Banner, ShimmerEffect } from "@payloadcms/ui"
+import { type FC, type PropsWithChildren, useCallback } from "react"
 import { ms } from "@cutticat/ms"
 import type { FullyUndefinable } from "@cutticat/types"
 import { Card } from "#/components/client/cards/Card/index.tsx"

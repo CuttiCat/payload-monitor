@@ -1,6 +1,6 @@
-import type { FC } from "react"
 import { clsx } from "clsx"
 import type { LucideIcon } from "lucide-react"
+import type { FC } from "react"
 import type { FullyUndefinable } from "@cutticat/types"
 import "./index.css"
 

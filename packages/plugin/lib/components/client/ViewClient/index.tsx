@@ -1,8 +1,8 @@
 "use client"
 
-import { useCallback, useEffect, useState, type FC } from "react"
-import { clsx } from "clsx"
 import { Banner, ShimmerEffect } from "@payloadcms/ui"
+import { clsx } from "clsx"
+import { type FC, useCallback, useEffect, useState } from "react"
 import type { FullyUndefinable } from "@cutticat/types"
 import {
   CpuCard,

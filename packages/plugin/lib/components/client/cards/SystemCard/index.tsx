@@ -1,6 +1,6 @@
-import type { FC } from "react"
 import { clsx } from "clsx"
-import { Clock, Hexagon, Package, Server, type LucideIcon } from "lucide-react"
+import { Clock, Hexagon, type LucideIcon, Package, Server } from "lucide-react"
+import type { FC } from "react"
 import { ms } from "@cutticat/ms"
 import type { FullyUndefinable } from "@cutticat/types"
 import { Fact } from "#/components/client/primitives/index.ts"

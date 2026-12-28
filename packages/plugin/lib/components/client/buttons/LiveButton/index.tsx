@@ -1,7 +1,7 @@
-import type { FC } from "react"
+import { Button } from "@payloadcms/ui"
 import { clsx } from "clsx"
 import { Activity, Pause } from "lucide-react"
-import { Button } from "@payloadcms/ui"
+import type { FC } from "react"
 import type { FullyUndefinable } from "@cutticat/types"
 import { useTranslation } from "#/hooks/index.ts"
 

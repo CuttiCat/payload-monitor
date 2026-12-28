@@ -1,6 +1,6 @@
-import type { FC } from "react"
 import { clsx } from "clsx"
 import { HardDrive } from "lucide-react"
+import type { FC } from "react"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
 import { useTranslation } from "#/hooks/index.ts"
 import type { DiskSnapshot } from "#/schemas/index.ts"

@@ -1,10 +1,10 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { test } from "node:test"
 import { setTimeout as delay } from "node:timers/promises"
 import { collectSnapshot } from "#/collectors/full.ts"
-import { SnapshotSchema, type BytesUsage, type Usage } from "#/schemas/index.ts"
+import { type BytesUsage, SnapshotSchema, type Usage } from "#/schemas/index.ts"
 import { usagePercent } from "#/utils/index.ts"
 
 // Tests

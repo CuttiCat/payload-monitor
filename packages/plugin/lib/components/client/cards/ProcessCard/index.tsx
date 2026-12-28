@@ -1,6 +1,6 @@
-import type { FC } from "react"
 import { clsx } from "clsx"
 import { Box } from "lucide-react"
+import type { FC } from "react"
 import { ms } from "@cutticat/ms"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
 import { Sparkline } from "#/components/client/primitives/index.ts"
@@ -10,9 +10,9 @@ import type { ProcessSnapshot } from "#/schemas/index.ts"
 import {
   formatBytes,
   formatPercent,
+  type Sample,
   samplesToPoints,
   usagePercent,
-  type Sample,
 } from "#/utils/index.ts"
 import { Card } from "../Card/index.tsx"
 

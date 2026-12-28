@@ -1,6 +1,6 @@
-import type { FC } from "react"
 import { clsx } from "clsx"
 import { MemoryStick } from "lucide-react"
+import type { FC } from "react"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
 import { Sparkline } from "#/components/client/primitives/index.ts"
 import "#/components/client/shared.css"
@@ -9,9 +9,9 @@ import type { BytesUsage } from "#/schemas/index.ts"
 import {
   formatBytes,
   formatPercent,
+  type Sample,
   samplesToPoints,
   usagePercent,
-  type Sample,
 } from "#/utils/index.ts"
 import { Card } from "../Card/index.tsx"
 

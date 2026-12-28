@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import { SnapshotSchema, type Snapshot } from "#/schemas/index.ts"
+import { type Snapshot, SnapshotSchema } from "#/schemas/index.ts"
 import type { Sample } from "#/utils/index.ts"
 
 // Types
